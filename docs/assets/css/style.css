@@ -1224,6 +1224,75 @@ button {
   font-weight: 700;
 }
 
+/* ==========================================================================
+   SECCIÓN 4: PODIO ADAPTADO A GRÁFICO DE BARRAS
+   ========================================================================== */
+.podium-section {
+  margin-bottom: 48px;
+}
+
+.podium-chart-scroll {
+  width: 100%;
+  overflow-x: auto;
+  padding-top: 8px;
+}
+
+.podium-chart-box {
+  position: relative;
+  height: 355px;
+  min-width: 680px;
+  margin-top: 12px;
+}
+
+.podium-gridlines {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 255px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.podium-gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px dashed rgba(248, 239, 216, 0.14);
+}
+
+.podium-gridline--zero {
+  border-top: 1.5px solid rgba(198, 157, 34, 0.65);
+}
+
+.podium-stage {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0 8px;
+}
+
+.podium-column {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.podium-column.is-rank-4 { order: 1; }
+.podium-column.is-rank-2 { order: 2; }
+.podium-column.is-rank-1 { order: 3; }
+.podium-column.is-rank-3 { order: 4; }
+.podium-column.is-rank-5 { order: 5; }
+
 .podium-country-meta {
   position: relative;
   margin-bottom: 10px;
@@ -1242,6 +1311,88 @@ button {
   opacity: 0;
   transform: translateY(18px);
   transition: none;
+}
+
+.podium-country-meta::before {
+  content: attr(data-percent);
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translate(-50%, 6px);
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: #111111;
+  border: 1px solid #c69d22;
+  color: #c69d22;
+  font-size: 13.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+}
+
+.podium-country-meta::after {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translate(-50%, 6px);
+  border-width: 6px 6px 0 6px;
+  border-style: solid;
+  border-color: #c69d22 transparent transparent transparent;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+}
+
+.podium-column:hover .podium-country-meta::before,
+.podium-column:hover .podium-country-meta::after,
+.podium-column.is-tooltip-open .podium-country-meta::before,
+.podium-column.is-tooltip-open .podium-country-meta::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.podium-country-heading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  max-width: 100%;
+}
+
+.podium-flag {
+  display: block;
+  width: 26px;
+  height: 17px;
+  object-fit: cover;
+  border-radius: 2px;
+  border: 1px solid rgba(248, 239, 216, 0.3);
+  flex-shrink: 0;
+}
+
+.podium-country-name {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--cream);
+  line-height: 1.2;
+}
+
+.podium-country-count {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--gold);
 }
 
 .podium-bar-slot {
@@ -1286,6 +1437,30 @@ button {
 .podium-column.is-rank-3 .podium-pedestal { transition-delay: 220ms; }
 .podium-column.is-rank-2 .podium-pedestal { transition-delay: 310ms; }
 .podium-column.is-rank-1 .podium-pedestal { transition-delay: 400ms; }
+
+.podium-column:hover .podium-pedestal,
+.podium-column.is-tooltip-open .podium-pedestal {
+  filter: brightness(1.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 220, 0.7),
+    0 0 20px rgba(198, 157, 34, 0.35);
+}
+
+.podium-rank {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  color: #670010;
+  line-height: 1;
+}
+
+.podium-footnote {
+  margin: 18px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(248, 239, 216, 0.12);
+  font-size: 13.5px;
+  color: var(--cream-muted);
+  text-align: center;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .podium-pedestal,

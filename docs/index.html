@@ -332,69 +332,210 @@
         </div>
       </section>
 
-      <script>
-  (function () {
-    var stage = document.getElementById('podium-stage');
-    if (!stage) return;
+      <!-- SECCIÓN 3: PODIO DE LOS PAÍSES + ANÁLISIS HISTÓRICO -->
+      <section class="story-section story-section--alt" id="podio-analisis">
+        <div class="section-container">
+          <div class="podium-section" id="podio">
+            <div class="viz-card">
+              <div class="viz-header">
+                <div>
+                  <span class="chart-label">Podio de producción · Top 5 países</span>
+                  <h3 class="viz-title">Participación de los países en la producción de las películas nominadas</h3>
+                  <p class="viz-subtitle">
+                    Los 5 países con mayor presencia en la producción o coproducción de las 870 películas nominadas a Mejor Actor y Mejor Actriz (1929–2026). Pasa el cursor sobre cada barra para ver el porcentaje.
+                  </p>
+                </div>
+              </div>
 
-    var cols = stage.querySelectorAll('.podium-column');
-    cols.forEach(function (col) {
-      col.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var open = col.classList.contains('is-tooltip-open');
-        cols.forEach(function (c) { c.classList.remove('is-tooltip-open'); });
-        if (!open) col.classList.add('is-tooltip-open');
-      });
-    });
+              <div class="podium-chart-scroll">
+                <div class="podium-chart-box" id="podium-stage" aria-label="Gráfico de barras adaptado en podio de los 5 países productores">
+                  <div class="podium-gridlines" aria-hidden="true">
+                    <span class="podium-gridline" style="bottom: 100%;"></span>
+                    <span class="podium-gridline" style="bottom: 75%;"></span>
+                    <span class="podium-gridline" style="bottom: 50%;"></span>
+                    <span class="podium-gridline" style="bottom: 25%;"></span>
+                    <span class="podium-gridline podium-gridline--zero" style="bottom: 0%;"></span>
+                  </div>
 
-    document.addEventListener('click', function () {
-      cols.forEach(function (c) { c.classList.remove('is-tooltip-open'); });
-    });
+                  <div class="podium-stage">
+                    <!-- 1.er lugar -->
+                    <div class="podium-column is-rank-1" aria-label="1.° lugar: Estados Unidos, 746 películas, 85,7% del total">
+                      <div class="podium-country-meta" data-percent="85,7% del total">
+                        <div class="podium-country-heading">
+                          <img
+                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Crect width='36' height='24' fill='%23B22234'/%3E%3Crect y='1.85' width='36' height='1.85' fill='%23FFF'/%3E%3Crect y='5.54' width='36' height='1.85' fill='%23FFF'/%3E%3Crect y='9.23' width='36' height='1.85' fill='%23FFF'/%3E%3Crect y='12.92' width='36' height='1.85' fill='%23FFF'/%3E%3Crect y='16.62' width='36' height='1.85' fill='%23FFF'/%3E%3Crect y='20.31' width='36' height='1.85' fill='%23FFF'/%3E%3Crect width='15.2' height='12.92' fill='%233C3B6E'/%3E%3Cg fill='%23FFF'%3E%3Ccircle cx='3' cy='2.4' r='.7'/%3E%3Ccircle cx='7.5' cy='2.4' r='.7'/%3E%3Ccircle cx='12' cy='2.4' r='.7'/%3E%3Ccircle cx='5.2' cy='5' r='.7'/%3E%3Ccircle cx='9.8' cy='5' r='.7'/%3E%3Ccircle cx='3' cy='7.6' r='.7'/%3E%3Ccircle cx='7.5' cy='7.6' r='.7'/%3E%3Ccircle cx='12' cy='7.6' r='.7'/%3E%3Ccircle cx='5.2' cy='10.2' r='.7'/%3E%3Ccircle cx='9.8' cy='10.2' r='.7'/%3E%3C/g%3E%3C/svg%3E"
+                            alt="Bandera de Estados Unidos"
+                            class="podium-flag"
+                            width="26"
+                            height="17"
+                          />
+                          <span class="podium-country-name">Estados Unidos</span>
+                        </div>
+                        <span class="podium-country-count">746 películas</span>
+                      </div>
+                      <div class="podium-bar-slot" style="--bar-height: 235px;">
+                        <div class="podium-pedestal">
+                          <span class="podium-rank">1.°</span>
+                        </div>
+                      </div>
+                    </div>
 
-    var reveal = function () {
-      requestAnimationFrame(function () {
-        stage.classList.remove('is-waiting');
-      });
-    };
+                    <!-- 2.º lugar -->
+                    <div class="podium-column is-rank-2" aria-label="2.° lugar: Reino Unido, 180 películas, 20,7% del total">
+                      <div class="podium-country-meta" data-percent="20,7% del total">
+                        <div class="podium-country-heading">
+                          <img
+                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3CclipPath id='c'%3E%3Crect width='36' height='24'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='36' height='24' fill='%23012169'/%3E%3Cpath d='M0 0L36 24M36 0L0 24' stroke='%23FFF' stroke-width='4.8'/%3E%3Cpath d='M0 0L36 24M36 0L0 24' stroke='%23C8102E' stroke-width='2.6'/%3E%3Cpath d='M18 0V24M0 12H36' stroke='%23FFF' stroke-width='8'/%3E%3Cpath d='M18 0V24M0 12H36' stroke='%23C8102E' stroke-width='4.6'/%3E%3C/g%3E%3C/svg%3E"
+                            alt="Bandera de Reino Unido"
+                            class="podium-flag"
+                            width="26"
+                            height="17"
+                          />
+                          <span class="podium-country-name">Reino Unido</span>
+                        </div>
+                        <span class="podium-country-count">180 películas</span>
+                      </div>
+                      <div class="podium-bar-slot" style="--bar-height: 185px;">
+                        <div class="podium-pedestal">
+                          <span class="podium-rank">2.°</span>
+                        </div>
+                      </div>
+                    </div>
 
-    stage.classList.add('is-waiting');
-    void stage.offsetHeight;
+                    <!-- 3.er lugar -->
+                    <div class="podium-column is-rank-3" aria-label="3.° lugar: Francia, 50 películas, 5,7% del total">
+                      <div class="podium-country-meta" data-percent="5,7% del total">
+                        <div class="podium-country-heading">
+                          <img
+                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Crect width='12' height='24' fill='%23002395'/%3E%3Crect x='12' width='12' height='24' fill='%23FFF'/%3E%3Crect x='24' width='12' height='24' fill='%23ED2939'/%3E%3C/svg%3E"
+                            alt="Bandera de Francia"
+                            class="podium-flag"
+                            width="26"
+                            height="17"
+                          />
+                          <span class="podium-country-name">Francia</span>
+                        </div>
+                        <span class="podium-country-count">50 películas</span>
+                      </div>
+                      <div class="podium-bar-slot" style="--bar-height: 145px;">
+                        <div class="podium-pedestal">
+                          <span class="podium-rank">3.°</span>
+                        </div>
+                      </div>
+                    </div>
 
-    if ('IntersectionObserver' in window) {
-      var obs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            reveal();
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.15 });
-      obs.observe(stage);
-    } else {
-      reveal();
-    }
-  })();
-</script>
+                    <!-- 4.º lugar -->
+                    <div class="podium-column is-rank-4" aria-label="4.° lugar: Alemania, 22 películas, 2,5% del total">
+                      <div class="podium-country-meta" data-percent="2,5% del total">
+                        <div class="podium-country-heading">
+                          <img
+                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Crect width='36' height='8' fill='%23000'/%3E%3Crect y='8' width='36' height='8' fill='%23DD0000'/%3E%3Crect y='16' width='36' height='8' fill='%23FFCE00'/%3E%3C/svg%3E"
+                            alt="Bandera de Alemania"
+                            class="podium-flag"
+                            width="26"
+                            height="17"
+                          />
+                          <span class="podium-country-name">Alemania</span>
+                        </div>
+                        <span class="podium-country-count">22 películas</span>
+                      </div>
+                      <div class="podium-bar-slot" style="--bar-height: 112px;">
+                        <div class="podium-pedestal">
+                          <span class="podium-rank">4.°</span>
+                        </div>
+                      </div>
+                    </div>
 
-  <script>
-    (function(vegaEmbed) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "fill": "#F8EFD8", "stroke": null}, "axis": {"domainColor": "#181818", "gridColor": "#DDD2B5", "labelColor": "#181818", "tickColor": "#181818"}, "legend": {"labelColor": "#181818", "labelLimit": 400, "symbolSize": 150, "titleColor": "#181818"}}, "data": {"name": "data-6cc897c7a11383668b6656ab87174085"}, "mark": {"type": "line", "point": {"size": 70}, "strokeWidth": 3}, "background": "#F8EFD8", "encoding": {"color": {"field": "indicador", "scale": {"domain": ["Pel\u00edculas solo estadounidenses", "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "Producciones colaborativas (2 pa\u00edses)"], "range": ["#670010", "#C69D22", "#181818"]}, "title": "Indicador", "type": "nominal"}, "opacity": {"condition": {"param": "param_4", "value": 1}, "value": 0.15}, "tooltip": [{"field": "decada_txt", "title": "D\u00e9cada", "type": "ordinal"}, {"field": "indicador", "title": "Indicador", "type": "nominal"}, {"field": "valor", "title": "Porcentaje (%)", "type": "quantitative"}], "x": {"field": "decada_txt", "title": null, "type": "ordinal"}, "y": {"field": "valor", "scale": {"domain": [0, 100]}, "title": null, "type": "quantitative"}}, "height": 400, "padding": {"left": 20, "right": 20, "top": 20, "bottom": 20}, "params": [{"name": "param_4", "select": {"type": "point", "fields": ["indicador"]}, "bind": "legend"}], "width": "700", "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json", "datasets": {"data-6cc897c7a11383668b6656ab87174085": [{"decada": 1920, "valor": 100.0, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1920s"}, {"decada": 1930, "valor": 95.4, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1930s"}, {"decada": 1940, "valor": 94.1, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1940s"}, {"decada": 1950, "valor": 90.6, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1950s"}, {"decada": 1960, "valor": 58.8, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1960s"}, {"decada": 1970, "valor": 68.7, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1970s"}, {"decada": 1980, "valor": 73.9, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1980s"}, {"decada": 1990, "valor": 58.2, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1990s"}, {"decada": 2000, "valor": 46.9, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "2000s"}, {"decada": 2010, "valor": 50.5, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "2010s"}, {"decada": 2020, "valor": 53.0, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "2020s"}, {"decada": 1920, "valor": 0.0, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1920s"}, {"decada": 1930, "valor": 4.6, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1930s"}, {"decada": 1940, "valor": 4.7, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1940s"}, {"decada": 1950, "valor": 4.7, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1950s"}, {"decada": 1960, "valor": 34.1, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1960s"}, {"decada": 1970, "valor": 25.3, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1970s"}, {"decada": 1980, "valor": 11.4, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1980s"}, {"decada": 1990, "valor": 27.5, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1990s"}, {"decada": 2000, "valor": 22.9, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "2000s"}, {"decada": 2010, "valor": 25.3, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "2010s"}, {"decada": 2020, "valor": 33.3, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "2020s"}, {"decada": 1920, "valor": 0.0, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1920s"}, {"decada": 1930, "valor": 0.0, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1930s"}, {"decada": 1940, "valor": 1.2, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1940s"}, {"decada": 1950, "valor": 4.7, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1950s"}, {"decada": 1960, "valor": 10.6, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1960s"}, {"decada": 1970, "valor": 10.8, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1970s"}, {"decada": 1980, "valor": 19.3, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1980s"}, {"decada": 1990, "valor": 29.7, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1990s"}, {"decada": 2000, "valor": 50.0, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "2000s"}, {"decada": 2010, "valor": 45.3, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "2010s"}, {"decada": 2020, "valor": 36.4, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "2020s"}]}};
-      var embedOpt = {"mode": "vega-lite"};
+                    <!-- 5.º lugar -->
+                    <div class="podium-column is-rank-5" aria-label="5.° lugar: Canadá, 22 películas, 2,5% del total">
+                      <div class="podium-country-meta" data-percent="2,5% del total">
+                        <div class="podium-country-heading">
+                          <img
+                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Crect width='9' height='24' fill='%23D80621'/%3E%3Crect x='9' width='18' height='24' fill='%23FFF'/%3E%3Crect x='27' width='9' height='24' fill='%23D80621'/%3E%3Cpath fill='%23D80621' d='M18 4.4l1.2 2.4 2.2-.5-.8 2.8 2.1-.3-.6 1.4 1.8.8-1.9 1.6.4 1.3-2.6-.3-.2 2.2-.8-.2v2.4h-1.6v-2.4l-.8.2-.2-2.2-2.6.3.4-1.3-1.9-1.6 1.8-.8-.6-1.4 2.1.3-.8-2.8 2.2.5z'/%3E%3C/svg%3E"
+                            alt="Bandera de Canadá"
+                            class="podium-flag"
+                            width="26"
+                            height="17"
+                          />
+                          <span class="podium-country-name">Canadá</span>
+                        </div>
+                        <span class="podium-country-count">22 películas</span>
+                      </div>
+                      <div class="podium-bar-slot" style="--bar-height: 88px;">
+                        <div class="podium-pedestal">
+                          <span class="podium-rank">5.°</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-      function showError(el, error){
-          el.innerHTML = ('<div style="color:red;">'
-                          + '<p>JavaScript Error: ' + error.message + '</p>'
-                          + "<p>This usually means there's a typo in your chart specification. "
-                          + "See the javascript console for the full traceback.</p>"
-                          + '</div>');
-          throw error;
-      }
-      const el = document.getElementById('grafico-nuevo');
-vegaEmbed("#grafico-nuevo", spec, embedOpt)
-        .catch(error => showError(el, error));
-    })(vegaEmbed);
+              <p class="podium-footnote"></p>
+            </div>
 
-  </script>
+            <script>
+              (function () {
+                var stage = document.getElementById('podium-stage');
+                if (!stage) return;
+
+                var cols = stage.querySelectorAll('.podium-column');
+                cols.forEach(function (col) {
+                  col.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    var open = col.classList.contains('is-tooltip-open');
+                    cols.forEach(function (c) { c.classList.remove('is-tooltip-open'); });
+                    if (!open) col.classList.add('is-tooltip-open');
+                  });
+                });
+
+                document.addEventListener('click', function () {
+                  cols.forEach(function (c) { c.classList.remove('is-tooltip-open'); });
+                });
+
+                var reveal = function () {
+                  requestAnimationFrame(function () {
+                    stage.classList.remove('is-waiting');
+                  });
+                };
+
+                stage.classList.add('is-waiting');
+                void stage.offsetHeight;
+
+                if ('IntersectionObserver' in window) {
+                  var obs = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                      if (entry.isIntersecting) {
+                        reveal();
+                        obs.unobserve(entry.target);
+                      }
+                    });
+                  }, { threshold: 0.15 });
+                  obs.observe(stage);
+                } else {
+                  reveal();
+                }
+              })();
+            </script>
+          </div>
+
+          <article class="editorial-essay">
+            <h2 class="editorial-essay-heading">¿Cuál es entonces la vía más frecuente para llegar a los Oscar?</h2>
+            <div id="grafico-nuevo"></div>
+            <script>
+              (function(vegaEmbed) {
+                var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "fill": "#F8EFD8", "stroke": null}, "axis": {"domainColor": "#181818", "gridColor": "#DDD2B5", "labelColor": "#181818", "tickColor": "#181818"}, "legend": {"labelColor": "#181818", "labelLimit": 400, "symbolSize": 150, "titleColor": "#181818"}}, "data": {"name": "data-6cc897c7a11383668b6656ab87174085"}, "mark": {"type": "line", "point": {"size": 70}, "strokeWidth": 3}, "background": "#F8EFD8", "encoding": {"color": {"field": "indicador", "scale": {"domain": ["Pel\u00edculas solo estadounidenses", "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "Producciones colaborativas (2 pa\u00edses)"], "range": ["#670010", "#C69D22", "#181818"]}, "title": "Indicador", "type": "nominal"}, "opacity": {"condition": {"param": "param_4", "value": 1}, "value": 0.15}, "tooltip": [{"field": "decada_txt", "title": "D\u00e9cada", "type": "ordinal"}, {"field": "indicador", "title": "Indicador", "type": "nominal"}, {"field": "valor", "title": "Porcentaje (%)", "type": "quantitative"}], "x": {"field": "decada_txt", "title": null, "type": "ordinal"}, "y": {"field": "valor", "scale": {"domain": [0, 100]}, "title": null, "type": "quantitative"}}, "height": 400, "padding": {"left": 20, "right": 20, "top": 20, "bottom": 20}, "params": [{"name": "param_4", "select": {"type": "point", "fields": ["indicador"]}, "bind": "legend"}], "width": "700", "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json", "datasets": {"data-6cc897c7a11383668b6656ab87174085": [{"decada": 1920, "valor": 100.0, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1920s"}, {"decada": 1930, "valor": 95.4, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1930s"}, {"decada": 1940, "valor": 94.1, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1940s"}, {"decada": 1950, "valor": 90.6, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1950s"}, {"decada": 1960, "valor": 58.8, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1960s"}, {"decada": 1970, "valor": 68.7, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1970s"}, {"decada": 1980, "valor": 73.9, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1980s"}, {"decada": 1990, "valor": 58.2, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1990s"}, {"decada": 2000, "valor": 46.9, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "2000s"}, {"decada": 2010, "valor": 50.5, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "2010s"}, {"decada": 2020, "valor": 53.0, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "2020s"}, {"decada": 1920, "valor": 0.0, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1920s"}, {"decada": 1930, "valor": 4.6, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1930s"}, {"decada": 1940, "valor": 4.7, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1940s"}, {"decada": 1950, "valor": 4.7, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1950s"}, {"decada": 1960, "valor": 34.1, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1960s"}, {"decada": 1970, "valor": 25.3, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1970s"}, {"decada": 1980, "valor": 11.4, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1980s"}, {"decada": 1990, "valor": 27.5, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1990s"}, {"decada": 2000, "valor": 22.9, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "2000s"}, {"decada": 2010, "valor": 25.3, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "2010s"}, {"decada": 2020, "valor": 33.3, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "2020s"}, {"decada": 1920, "valor": 0.0, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1920s"}, {"decada": 1930, "valor": 0.0, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1930s"}, {"decada": 1940, "valor": 1.2, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1940s"}, {"decada": 1950, "valor": 4.7, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1950s"}, {"decada": 1960, "valor": 10.6, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1960s"}, {"decada": 1970, "valor": 10.8, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1970s"}, {"decada": 1980, "valor": 19.3, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1980s"}, {"decada": 1990, "valor": 29.7, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1990s"}, {"decada": 2000, "valor": 50.0, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "2000s"}, {"decada": 2010, "valor": 45.3, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "2010s"}, {"decada": 2020, "valor": 36.4, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "2020s"}]}};
+                var embedOpt = {"mode": "vega-lite"};
+
+                function showError(el, error) {
+                  el.innerHTML = '<div style="color:red;"><p>JavaScript Error: ' + error.message + '</p></div>';
+                  throw error;
+                }
+                var el = document.getElementById('grafico-nuevo');
+                vegaEmbed("#grafico-nuevo", spec, embedOpt).catch(function (error) { showError(el, error); });
+              })(vegaEmbed);
+            </script>
+
             <p>
               En estos gráficos, se resumen casi cien años de premios; si bien al inicio las producciones eran casi por completo de origen estadounidense, a medida que se fue internacionalizando la premiación, permitió que otros países tuvieran su espacio en la pantalla grande, comenzaron las coproducciones.
             </p>
@@ -483,6 +624,7 @@ vegaEmbed("#grafico-nuevo", spec, embedOpt)
     })(vegaEmbed);
 
   </script>
+  <div> 
               <p>
               La brecha también obliga a mirar qué tipo de actuaciones encuentran espacio en cada circuito. Cannes, Venecia y Berlín suelen reconocer películas que llegan desde distintas cinematografías y que no siempre están habladas en inglés. En sus premios conviven intérpretes de diferentes países y lenguas. Esa diversidad, sin embargo, no se refleja de la misma manera cuando las actuaciones llegan a la carrera por el Oscar.
               </p>
@@ -493,7 +635,9 @@ vegaEmbed("#grafico-nuevo", spec, embedOpt)
               <h3 class="editorial-essay-subheading">Pero no todas las actuaciones tienen el mismo recorrido</h3>
               <p>Las interpretaciones en inglés tienen una presencia mucho mayor entre las que consiguen una nominación al Oscar. En Cannes, Venecia y Berlín, entre un 38% y un 44% de las actuaciones premiadas en ese idioma llegó a la Academia. En las realizadas en otras lenguas, la proporción cae considerablemente. En esta última categoría también se incluyen las actuaciones bilingües.
               </p>
-            </div>
+  </div>
+            
+           
 
           <!-- CONCLUSIÓN FINAL -->
           <div class="conclusion-box">
