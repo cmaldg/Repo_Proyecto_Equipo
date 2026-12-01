@@ -332,99 +332,50 @@
         </div>
       </section>
 
-      <!-- SECCIÓN 3: PODIO DE LOS PAÍSES (EDITABLE EN HTML) + ANÁLISIS HISTÓRICO -->
-      <section class="story-section story-section--alt" id="podio-analisis">
-        <div class="section-container">
-          <!--
-            ===================================================================
-            PODIO EDITABLE DIRECTAMENTE EN HTML
-            ===================================================================
-          -->
-          <div class="podium-section" id="podio">
-            <div class="viz-card">
-              <div class="viz-header">
-                <div>
-                  <span class="chart-label">Podio de producción · Top 5 países</span>
-                  <h3 class="viz-title">Participación de los países en la producción de las películas nominadas</h3>
-                  <p class="viz-subtitle">
-                    Los 5 países con mayor presencia en la producción o coproducción de las 870 películas nominadas a Mejor Actor y Mejor Actriz (1929–2026)
-                  </p>
-                </div>
-              </div>
+      <script>
+  (function () {
+    var stage = document.getElementById('podium-stage');
+    if (!stage) return;
 
-              <div class="podium-stage" id="podium-stage" aria-label="Podio de 5 lugares de países productores">
-                <!-- 1.er lugar -->
-                <div class="podium-column is-rank-1">
-                  <div class="podium-country-meta">
-                    <span class="podium-country-name">Estados Unidos</span>
-                    <span class="podium-country-count">746 películas</span>
-                    <span class="podium-country-share">85,7% del total</span>
-                  </div>
-                  <div class="podium-pedestal">
-                    <span class="podium-rank">1.°</span>
-                  </div>
-                </div>
+    var cols = stage.querySelectorAll('.podium-column');
+    cols.forEach(function (col) {
+      col.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = col.classList.contains('is-tooltip-open');
+        cols.forEach(function (c) { c.classList.remove('is-tooltip-open'); });
+        if (!open) col.classList.add('is-tooltip-open');
+      });
+    });
 
-                <!-- 2.º lugar -->
-                <div class="podium-column is-rank-2">
-                  <div class="podium-country-meta">
-                    <span class="podium-country-name">Reino Unido</span>
-                    <span class="podium-country-count">180 películas</span>
-                    <span class="podium-country-share">20,7% del total</span>
-                  </div>
-                  <div class="podium-pedestal">
-                    <span class="podium-rank">2.°</span>
-                  </div>
-                </div>
+    document.addEventListener('click', function () {
+      cols.forEach(function (c) { c.classList.remove('is-tooltip-open'); });
+    });
 
-                <!-- 3.er lugar -->
-                <div class="podium-column is-rank-3">
-                  <div class="podium-country-meta">
-                    <span class="podium-country-name">Francia</span>
-                    <span class="podium-country-count">50 películas</span>
-                    <span class="podium-country-share">5,7% del total</span>
-                  </div>
-                  <div class="podium-pedestal">
-                    <span class="podium-rank">3.°</span>
-                  </div>
-                </div>
+    var reveal = function () {
+      requestAnimationFrame(function () {
+        stage.classList.remove('is-waiting');
+      });
+    };
 
-                <!-- 4.º lugar -->
-                <div class="podium-column is-rank-4">
-                  <div class="podium-country-meta">
-                    <span class="podium-country-name">Alemania</span>
-                    <span class="podium-country-count">22 películas</span>
-                    <span class="podium-country-share">2,5% del total</span>
-                  </div>
-                  <div class="podium-pedestal">
-                    <span class="podium-rank">4.°</span>
-                  </div>
-                </div>
+    stage.classList.add('is-waiting');
+    void stage.offsetHeight;
 
-                <!-- 5.º lugar -->
-                <div class="podium-column is-rank-5">
-                  <div class="podium-country-meta">
-                    <span class="podium-country-name">Canadá</span>
-                    <span class="podium-country-count">22 películas</span>
-                    <span class="podium-country-share">2,5% del total</span>
-                  </div>
-                  <div class="podium-pedestal">
-                    <span class="podium-rank">5.°</span>
-                  </div>
-                </div>
-              </div>
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            reveal();
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      obs.observe(stage);
+    } else {
+      reveal();
+    }
+  })();
+</script>
 
-              <p class="podium-footnote">
-              </p>
-            </div>
-          </div>
-
-          <article class="editorial-essay">
-            <h2 class="editorial-essay-heading">¿Cuál es entonces la vía más frecuente para llegar a los Oscar?</h2>
-            <p>
-              El podio de los países de producción de las películas nominadas da una pista. Estados Unidos lidera ampliamente, con 619 producciones exclusivamente estadounidenses (y 746 en total contando coproducciones) de las 870 películas nominadas en la historia de los premios. Es decir, siete de cada diez películas se producen íntegramente en el país anfitrión de la ceremonia. Muy por detrás aparecen Reino Unido, con 180 participaciones (116 en solitario), y Francia, con 50
-            </p>
-            <div id="grafico-nuevo"></div>
   <script>
     (function(vegaEmbed) {
       var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "fill": "#F8EFD8", "stroke": null}, "axis": {"domainColor": "#181818", "gridColor": "#DDD2B5", "labelColor": "#181818", "tickColor": "#181818"}, "legend": {"labelColor": "#181818", "labelLimit": 400, "symbolSize": 150, "titleColor": "#181818"}}, "data": {"name": "data-6cc897c7a11383668b6656ab87174085"}, "mark": {"type": "line", "point": {"size": 70}, "strokeWidth": 3}, "background": "#F8EFD8", "encoding": {"color": {"field": "indicador", "scale": {"domain": ["Pel\u00edculas solo estadounidenses", "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "Producciones colaborativas (2 pa\u00edses)"], "range": ["#670010", "#C69D22", "#181818"]}, "title": "Indicador", "type": "nominal"}, "opacity": {"condition": {"param": "param_4", "value": 1}, "value": 0.15}, "tooltip": [{"field": "decada_txt", "title": "D\u00e9cada", "type": "ordinal"}, {"field": "indicador", "title": "Indicador", "type": "nominal"}, {"field": "valor", "title": "Porcentaje (%)", "type": "quantitative"}], "x": {"field": "decada_txt", "title": null, "type": "ordinal"}, "y": {"field": "valor", "scale": {"domain": [0, 100]}, "title": null, "type": "quantitative"}}, "height": 400, "padding": {"left": 20, "right": 20, "top": 20, "bottom": 20}, "params": [{"name": "param_4", "select": {"type": "point", "fields": ["indicador"]}, "bind": "legend"}], "width": "700", "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json", "datasets": {"data-6cc897c7a11383668b6656ab87174085": [{"decada": 1920, "valor": 100.0, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1920s"}, {"decada": 1930, "valor": 95.4, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1930s"}, {"decada": 1940, "valor": 94.1, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1940s"}, {"decada": 1950, "valor": 90.6, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1950s"}, {"decada": 1960, "valor": 58.8, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1960s"}, {"decada": 1970, "valor": 68.7, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1970s"}, {"decada": 1980, "valor": 73.9, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1980s"}, {"decada": 1990, "valor": 58.2, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "1990s"}, {"decada": 2000, "valor": 46.9, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "2000s"}, {"decada": 2010, "valor": 50.5, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "2010s"}, {"decada": 2020, "valor": 53.0, "indicador": "Pel\u00edculas solo estadounidenses", "decada_txt": "2020s"}, {"decada": 1920, "valor": 0.0, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1920s"}, {"decada": 1930, "valor": 4.6, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1930s"}, {"decada": 1940, "valor": 4.7, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1940s"}, {"decada": 1950, "valor": 4.7, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1950s"}, {"decada": 1960, "valor": 34.1, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1960s"}, {"decada": 1970, "valor": 25.3, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1970s"}, {"decada": 1980, "valor": 11.4, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1980s"}, {"decada": 1990, "valor": 27.5, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "1990s"}, {"decada": 2000, "valor": 22.9, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "2000s"}, {"decada": 2010, "valor": 25.3, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "2010s"}, {"decada": 2020, "valor": 33.3, "indicador": "Pel\u00edculas extranjeras (sin participaci\u00f3n de EE. UU.)", "decada_txt": "2020s"}, {"decada": 1920, "valor": 0.0, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1920s"}, {"decada": 1930, "valor": 0.0, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1930s"}, {"decada": 1940, "valor": 1.2, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1940s"}, {"decada": 1950, "valor": 4.7, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1950s"}, {"decada": 1960, "valor": 10.6, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1960s"}, {"decada": 1970, "valor": 10.8, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1970s"}, {"decada": 1980, "valor": 19.3, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1980s"}, {"decada": 1990, "valor": 29.7, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "1990s"}, {"decada": 2000, "valor": 50.0, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "2000s"}, {"decada": 2010, "valor": 45.3, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "2010s"}, {"decada": 2020, "valor": 36.4, "indicador": "Producciones colaborativas (2 pa\u00edses)", "decada_txt": "2020s"}]}};

@@ -1224,126 +1224,77 @@ button {
   font-weight: 700;
 }
 
-/* ==========================================================================
-   SECCIÓN 4: PODIO DE 5 LUGARES (100% EDITABLE EN HTML)
-   Orden visual en escritorio: 4.° | 2.° | 1.° | 3.° | 5.°
-   ========================================================================== */
-.podium-section {
-  margin-bottom: 48px;
-}
-
-.podium-stage {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
-  align-items: end;
-  padding-top: 24px;
-}
-
-.podium-column {
+.podium-country-meta {
+  position: relative;
+  margin-bottom: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
+  gap: 3px;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 550ms ease 250ms,
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1) 250ms;
 }
 
-.podium-column.is-rank-4 {
-  order: 1;
+.podium-chart-box.is-waiting .podium-country-meta {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: none;
 }
 
-.podium-column.is-rank-2 {
-  order: 2;
-}
-
-.podium-column.is-rank-1 {
-  order: 3;
-}
-
-.podium-column.is-rank-3 {
-  order: 4;
-}
-
-.podium-column.is-rank-5 {
-  order: 5;
-}
-
-.podium-country-meta {
-  margin-bottom: 12px;
-}
-
-.podium-country-name {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  color: var(--cream);
-  margin-bottom: 2px;
-}
-
-.podium-country-count {
-  display: block;
-  font-variant-numeric: tabular-nums;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--gold);
-}
-
-.podium-country-share {
-  display: block;
-  font-variant-numeric: tabular-nums;
-  font-size: 13px;
-  color: var(--cream-muted);
+.podium-bar-slot {
+  width: 100%;
+  height: var(--bar-height, 140px);
+  overflow: hidden;
 }
 
 .podium-pedestal {
   width: 100%;
-  border-radius: 8px 8px 0 0;
-  border: 1px solid var(--gold);
+  height: 100%;
+  border-radius: 6px 6px 0 0;
+  background-color: #c69d22;
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 248, 220, 0.22) 0%,
+    rgba(198, 157, 34, 0) 45%,
+    rgba(0, 0, 0, 0.16) 100%
+  );
+  border: 1px solid rgba(248, 239, 216, 0.35);
   border-bottom: none;
-  background: linear-gradient(180deg, rgba(198, 157, 34, 0.24) 0%, rgba(24, 24, 24, 0.96) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 245, 204, 0.5);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 16px 10px;
+  padding-top: 16px;
+  transform: translateY(0);
+  transition:
+    transform 1050ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 180ms ease,
+    box-shadow 180ms ease;
 }
 
-.podium-column.is-rank-1 .podium-pedestal {
-  height: 230px;
-  background: linear-gradient(180deg, rgba(198, 157, 34, 0.44) 0%, rgba(103, 0, 16, 0.85) 100%);
+.podium-chart-box.is-waiting .podium-pedestal {
+  transform: translateY(105%);
+  transition: none;
 }
 
-.podium-column.is-rank-2 .podium-pedestal {
-  height: 180px;
-}
+.podium-column.is-rank-5 .podium-pedestal { transition-delay: 40ms; }
+.podium-column.is-rank-4 .podium-pedestal { transition-delay: 130ms; }
+.podium-column.is-rank-3 .podium-pedestal { transition-delay: 220ms; }
+.podium-column.is-rank-2 .podium-pedestal { transition-delay: 310ms; }
+.podium-column.is-rank-1 .podium-pedestal { transition-delay: 400ms; }
 
-.podium-column.is-rank-3 .podium-pedestal {
-  height: 145px;
+@media (prefers-reduced-motion: reduce) {
+  .podium-pedestal,
+  .podium-country-meta {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
 }
-
-.podium-column.is-rank-4 .podium-pedestal {
-  height: 115px;
-}
-
-.podium-column.is-rank-5 .podium-pedestal {
-  height: 92px;
-}
-
-.podium-rank {
-  font-family: var(--font-display);
-  font-size: 1.65rem;
-  color: var(--gold);
-  line-height: 1;
-}
-
-.podium-footnote {
-  margin: 18px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid rgba(248, 239, 216, 0.12);
-  font-size: 13.5px;
-  color: var(--cream-muted);
-  text-align: center;
-}
-
 /* Conclusión final */
 .conclusion-box {
   margin-top: 52px;
