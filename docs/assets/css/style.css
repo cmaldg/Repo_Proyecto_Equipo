@@ -1679,3 +1679,18 @@ button {
   width: 100%;
   padding-right: 0 !important;
 }
+/* Capas de la alfombra roja: la alfombra siempre al fondo */
+.carpet-section {
+  position: relative;
+  isolation: isolate;
+}
+
+.carpet-section > .carpet-runner {
+  position: absolute;
+  z-index: -1;
+}
+
+.carpet-section > .section-container {
+  position: relative;
+  z-index: 2;
+}
