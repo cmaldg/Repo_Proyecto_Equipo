@@ -1700,6 +1700,33 @@ button {
     max-width: 100% !important;
     height: auto !important;
   }
+    .vis-vale_2-wrap {
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin: 24px auto !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    margin: 24px auto !important;
+    text-align: center !important;
+}
+  
+  #vis_vale_2,
+  #vis_vale_2.vega-embed {
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+  }
+
+  #vis_vale_2 canvas,
+  #vis_vale_2 svg {
+    border-radius: 16px !important;
+    display: block !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
 
 /* Capas de la alfombra roja: la alfombra siempre al fondo */
 .carpet-section {
