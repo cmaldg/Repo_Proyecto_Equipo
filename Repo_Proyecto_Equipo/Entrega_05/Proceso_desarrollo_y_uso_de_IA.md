@@ -17,6 +17,8 @@ También como apoyo extra, para solucionar dudas y errores, se recurrió a un es
 Al lograr visualizar la página web en el Github web, tuvimos dificultades en subir las visualizaciones de forma centrada, pidiendole ayuda a Claude el cual nos genraba constantemente códigos erroneos.
 
 Finalmente tuvimos que hacer un baseesqueleto nuevo, ya que nuestra idea inicial de carrusel tenía la información en el javascript en vez de html. Entonces al intentar poner la información que se ecomplemente con nuestra estructura se eliminaba toda interacción y recurso de nuestra página, como la apertura de telon, el podio y el carrusel mismo.
+ 
+ Con el carrusel ya cerado, nos falta fatchekear la información. Las hisorias si son reales pero ciertos anrecedentes aún falta verificación.
 
 Por este problema en especifico llegamos a la decisión de dejar pendiente la publicación de otros dos gráficos en el bloque 3.
 
