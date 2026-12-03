@@ -371,36 +371,42 @@
     #podio-analisis {
       background-color: var(--carbon, #181818);
       border-top: none;
-      padding: 64px clamp(20px, 5vw, 48px) 84px;
+      padding: 64px 24px 84px;
     }
     #podio-analisis .section-container {
       max-width: 1120px;
       margin: 0 auto;
     }
-    #podio-analisis .editorial-essay-header,
-    #podio-analisis .editorial-essay {
-      max-width: min(68ch, 100%);
+    #podio-analisis .editorial-essay-header {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto 36px;
+      padding: 0;
+      text-align: center;
+    }
+    #podio-analisis .editorial-essay-header .editorial-essay-heading {
       margin: 0 auto;
-      padding: 0 clamp(16px, 4vw, 36px);
+      text-align: center;
+      text-wrap: balance;
+    }
+    #podio-analisis .podium-section {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto 44px;
+    }
+    #podio-analisis .editorial-essay {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0 clamp(4px, 2vw, 28px);
       background: transparent;
       border: none;
       box-shadow: none;
       border-radius: 0;
     }
-    #podio-analisis .editorial-essay-header {
-      margin-bottom: 36px;
-    }
-    #podio-analisis .editorial-essay-header .editorial-essay-heading {
-      margin: 0;
-    }
-    #podio-analisis .podium-section {
-      max-width: 980px;
-      margin: 0 auto 44px;
-    }
     #podio-analisis .break-1960-scroll-track {
-      width: min(760px, calc(100vw - 32px));
-      margin: 8px 0 14px 50%;
-      transform: translateX(-50%);
+      width: 100%;
+      margin: 8px auto 14px;
     }
   </style>
 
