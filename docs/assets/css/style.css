@@ -1679,8 +1679,11 @@ button {
     margin: 24px auto !important;
     border-radius: 16px !important;
     overflow: hidden !important;
-  }
-
+    width: 100% !important;
+    margin: 24px auto !important;
+    text-align: center !important;
+}
+  
   #vis_vale,
   #vis_vale.vega-embed {
     width: fit-content !important;
