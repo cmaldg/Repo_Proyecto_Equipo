@@ -892,7 +892,7 @@ button {
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
 }
 
-/* Espacio dedicado al personaje de cuerpo completo — oculto en costados, visible sólo en el centro */
+/* Columna izquierda: personaje de cuerpo completo — oculto en costados */
 .story-card-character {
   position: relative;
   flex: 0 0 0px;
@@ -949,10 +949,10 @@ button {
   z-index: 0;
 }
 
-/* Tamaño uniforme exacto (160x200, proporción 4:5 de Antonio Banderas) para las 5 ilustraciones */
 .story-card-character-img {
   position: relative;
   z-index: 1;
+  display: block;
   width: 160px;
   height: 200px;
   max-width: none;
