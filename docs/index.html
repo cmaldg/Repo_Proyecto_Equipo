@@ -365,507 +365,504 @@
         </div>
       </section>
 
-      <article class="editorial-essay">
-            <h2 class="editorial-essay-heading">¿Cuál es entonces la vía más frecuente para llegar a los Oscar?</h2>
+      <!-- SECCIÓN 3: TÍTULO EDITORIAL + PODIO + ANÁLISIS HISTÓRICO -->
+<section class="story-section" id="podio-analisis">
+  <style>
+    #podio-analisis {
+      background-color: var(--carbon, #181818);
+      border-top: none;
+      padding: 64px clamp(20px, 5vw, 48px) 84px;
+    }
+    #podio-analisis .section-container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    #podio-analisis .editorial-essay-header,
+    #podio-analisis .editorial-essay {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 36px);
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    #podio-analisis .editorial-essay-header {
+      margin-bottom: 36px;
+    }
+    #podio-analisis .editorial-essay-header .editorial-essay-heading {
+      margin: 0;
+    }
+    #podio-analisis .podium-section {
+      max-width: 980px;
+      margin: 0 auto 44px;
+    }
+    #podio-analisis .break-1960-scroll-track {
+      width: min(760px, calc(100vw - 32px));
+      margin: 8px 0 14px 50%;
+      transform: translateX(-50%);
+    }
+  </style>
 
-      <!-- SECCIÓN 3: PODIO DE LOS PAÍSES + ANÁLISIS HISTÓRICO -->
-      <section class="story-section story-section--alt" id="podio-analisis">
-        <div class="section-container">
-          <div class="podium-section" id="podio">
-            <div class="viz-card">
-              <div class="viz-header">
-                <div>
-                  <span class="chart-label">Podio de producción · Top 5 países</span>
-                  <h3 class="viz-title">Participación de los países en la producción de las películas nominadas</h3>
-                  <p class="viz-subtitle">
-                    Los 5 países con mayor presencia en la producción o coproducción de las 870 películas nominadas a Mejor Actor y Mejor Actriz (1929–2026). Pasa el cursor sobre cada barra para ver el porcentaje.
-                  </p>
-                </div>
-              </div>
-
-              <div class="podium-chart-scroll">
-                <div class="podium-chart-box" id="podium-stage" aria-label="Gráfico de barras adaptado en podio de los 5 países productores">
-                  <div class="podium-gridlines" aria-hidden="true">
-                    <span class="podium-gridline" style="bottom: 100%;"></span>
-                    <span class="podium-gridline" style="bottom: 75%;"></span>
-                    <span class="podium-gridline" style="bottom: 50%;"></span>
-                    <span class="podium-gridline" style="bottom: 25%;"></span>
-                    <span class="podium-gridline podium-gridline--zero" style="bottom: 0%;"></span>
-                  </div>
-
-                  <div class="podium-stage">
-                    <!-- 1.er lugar -->
-                    <div class="podium-column is-rank-1" aria-label="1.° lugar: Estados Unidos, 746 películas, 85,7% del total">
-                      <div class="podium-country-meta" data-percent="85,7% del total">
-                        <div class="podium-country-heading">
-                          <img
-                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Crect width='36' height='24' fill='%23B22234'/%3E%3Crect y='1.85' width='36' height='1.85' fill='%23FFF'/%3E%3Crect y='5.54' width='36' height='1.85' fill='%23FFF'/%3E%3Crect y='9.23' width='36' height='1.85' fill='%23FFF'/%3E%3Crect y='12.92' width='36' height='1.85' fill='%23FFF'/%3E%3Crect y='16.62' width='36' height='1.85' fill='%23FFF'/%3E%3Crect y='20.31' width='36' height='1.85' fill='%23FFF'/%3E%3Crect width='15.2' height='12.92' fill='%233C3B6E'/%3E%3Cg fill='%23FFF'%3E%3Ccircle cx='3' cy='2.4' r='.7'/%3E%3Ccircle cx='7.5' cy='2.4' r='.7'/%3E%3Ccircle cx='12' cy='2.4' r='.7'/%3E%3Ccircle cx='5.2' cy='5' r='.7'/%3E%3Ccircle cx='9.8' cy='5' r='.7'/%3E%3Ccircle cx='3' cy='7.6' r='.7'/%3E%3Ccircle cx='7.5' cy='7.6' r='.7'/%3E%3Ccircle cx='12' cy='7.6' r='.7'/%3E%3Ccircle cx='5.2' cy='10.2' r='.7'/%3E%3Ccircle cx='9.8' cy='10.2' r='.7'/%3E%3C/g%3E%3C/svg%3E"
-                            alt="Bandera de Estados Unidos"
-                            class="podium-flag"
-                            width="26"
-                            height="17"
-                          />
-                          <span class="podium-country-name">Estados Unidos</span>
-                        </div>
-                        <span class="podium-country-count">746 películas</span>
-                      </div>
-                      <div class="podium-bar-slot" style="--bar-height: 235px;">
-                        <div class="podium-pedestal">
-                          <span class="podium-rank">1.°</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- 2.º lugar -->
-                    <div class="podium-column is-rank-2" aria-label="2.° lugar: Reino Unido, 180 películas, 20,7% del total">
-                      <div class="podium-country-meta" data-percent="20,7% del total">
-                        <div class="podium-country-heading">
-                          <img
-                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3CclipPath id='c'%3E%3Crect width='36' height='24'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='36' height='24' fill='%23012169'/%3E%3Cpath d='M0 0L36 24M36 0L0 24' stroke='%23FFF' stroke-width='4.8'/%3E%3Cpath d='M0 0L36 24M36 0L0 24' stroke='%23C8102E' stroke-width='2.6'/%3E%3Cpath d='M18 0V24M0 12H36' stroke='%23FFF' stroke-width='8'/%3E%3Cpath d='M18 0V24M0 12H36' stroke='%23C8102E' stroke-width='4.6'/%3E%3C/g%3E%3C/svg%3E"
-                            alt="Bandera de Reino Unido"
-                            class="podium-flag"
-                            width="26"
-                            height="17"
-                          />
-                          <span class="podium-country-name">Reino Unido</span>
-                        </div>
-                        <span class="podium-country-count">180 películas</span>
-                      </div>
-                      <div class="podium-bar-slot" style="--bar-height: 185px;">
-                        <div class="podium-pedestal">
-                          <span class="podium-rank">2.°</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- 3.er lugar -->
-                    <div class="podium-column is-rank-3" aria-label="3.° lugar: Francia, 50 películas, 5,7% del total">
-                      <div class="podium-country-meta" data-percent="5,7% del total">
-                        <div class="podium-country-heading">
-                          <img
-                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Crect width='12' height='24' fill='%23002395'/%3E%3Crect x='12' width='12' height='24' fill='%23FFF'/%3E%3Crect x='24' width='12' height='24' fill='%23ED2939'/%3E%3C/svg%3E"
-                            alt="Bandera de Francia"
-                            class="podium-flag"
-                            width="26"
-                            height="17"
-                          />
-                          <span class="podium-country-name">Francia</span>
-                        </div>
-                        <span class="podium-country-count">50 películas</span>
-                      </div>
-                      <div class="podium-bar-slot" style="--bar-height: 145px;">
-                        <div class="podium-pedestal">
-                          <span class="podium-rank">3.°</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- 4.º lugar -->
-                    <div class="podium-column is-rank-4" aria-label="4.° lugar: Alemania, 22 películas, 2,5% del total">
-                      <div class="podium-country-meta" data-percent="2,5% del total">
-                        <div class="podium-country-heading">
-                          <img
-                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Crect width='36' height='8' fill='%23000'/%3E%3Crect y='8' width='36' height='8' fill='%23DD0000'/%3E%3Crect y='16' width='36' height='8' fill='%23FFCE00'/%3E%3C/svg%3E"
-                            alt="Bandera de Alemania"
-                            class="podium-flag"
-                            width="26"
-                            height="17"
-                          />
-                          <span class="podium-country-name">Alemania</span>
-                        </div>
-                        <span class="podium-country-count">22 películas</span>
-                      </div>
-                      <div class="podium-bar-slot" style="--bar-height: 112px;">
-                        <div class="podium-pedestal">
-                          <span class="podium-rank">4.°</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- 5.º lugar -->
-                    <div class="podium-column is-rank-5" aria-label="5.° lugar: Canadá, 22 películas, 2,5% del total">
-                      <div class="podium-country-meta" data-percent="2,5% del total">
-                        <div class="podium-country-heading">
-                          <img
-                            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Crect width='9' height='24' fill='%23D80621'/%3E%3Crect x='9' width='18' height='24' fill='%23FFF'/%3E%3Crect x='27' width='9' height='24' fill='%23D80621'/%3E%3Cpath fill='%23D80621' d='M18 4.4l1.2 2.4 2.2-.5-.8 2.8 2.1-.3-.6 1.4 1.8.8-1.9 1.6.4 1.3-2.6-.3-.2 2.2-.8-.2v2.4h-1.6v-2.4l-.8.2-.2-2.2-2.6.3.4-1.3-1.9-1.6 1.8-.8-.6-1.4 2.1.3-.8-2.8 2.2.5z'/%3E%3C/svg%3E"
-                            alt="Bandera de Canadá"
-                            class="podium-flag"
-                            width="26"
-                            height="17"
-                          />
-                          <span class="podium-country-name">Canadá</span>
-                        </div>
-                        <span class="podium-country-count">22 películas</span>
-                      </div>
-                      <div class="podium-bar-slot" style="--bar-height: 88px;">
-                        <div class="podium-pedestal">
-                          <span class="podium-rank">5.°</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <p class="podium-footnote"></p>
-            </div>
-
-            <script>
-              (function () {
-                var stage = document.getElementById('podium-stage');
-                if (!stage) return;
-
-                var cols = stage.querySelectorAll('.podium-column');
-                cols.forEach(function (col) {
-                  col.addEventListener('click', function (e) {
-                    e.stopPropagation();
-                    var open = col.classList.contains('is-tooltip-open');
-                    cols.forEach(function (c) { c.classList.remove('is-tooltip-open'); });
-                    if (!open) col.classList.add('is-tooltip-open');
-                  });
-                });
-
-                document.addEventListener('click', function () {
-                  cols.forEach(function (c) { c.classList.remove('is-tooltip-open'); });
-                });
-
-                var reveal = function () {
-                  requestAnimationFrame(function () {
-                    stage.classList.remove('is-waiting');
-                  });
-                };
-
-                stage.classList.add('is-waiting');
-                void stage.offsetHeight;
-
-                if ('IntersectionObserver' in window) {
-                  var obs = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
-                      if (entry.isIntersecting) {
-                        reveal();
-                        obs.unobserve(entry.target);
-                      }
-                    });
-                  }, { threshold: 0.15 });
-                  obs.observe(stage);
-                } else {
-                  reveal();
-                }
-              })();
-            </script>
-          </div>
-
-            <p>
-              En estos gráficos, se resumen casi cien años de premios; si bien al inicio las producciones eran casi por completo de origen estadounidense, a medida que se fue internacionalizando la premiación, permitió que otros países tuvieran su espacio en la pantalla grande, comenzaron las coproducciones.
-            </p>
-            <p>
-              Si bien se expandió la parrilla de países en los Oscar, en muchas producciones conjuntas el país norteamericano se hacía presente, por lo que termina sumando otra nominación más a su lista. Permitiendo así que se quede con el 71,15% de producciones exclusivamente estadounidenses y el 85,7% si se consideran sus coproducciones.
-            </p>
-            <p>
-              Durante los primeros años de los Oscar, casi de forma segura, si una película competía, era estadounidense. Esto principalmente debido a que es el país que dio origen a estos premios, en una forma en que el mismo círculo de Hollywood tenía para reconocerse y felicitarse entre ellos. Con el tiempo, el mercado del cine comenzó a expandir sus fronteras y producir sus películas a lo largo del mundo.
-            </p>
-
-            <div class="break-1960-scroll-track" id="quiebre-1960">
-  <div class="break-1960-stage" id="quiebre-1960-stage">
-    <div class="break-1960-scene">
-      <div class="clapper-title-slot">
-        <h3 class="editorial-essay-subheading break-1960-heading">
-          En la década de 1960, hubo un evidente quiebre
-        </h3>
-      </div>
-
-      <div class="break-1960-clapper-wrap" aria-hidden="true">
-        <div class="clapper-half clapper-half--left">
-          <img
-            src="assets/img/claqueta_repo.png"
-            onerror="var n=+(this.dataset.fb||0);this.dataset.fb=n+1;if(n===0){this.src='claqueta_repo.png';}else if(n===1){this.src='assets/img/claqueta_repo.png';}else if(n===2){this.src='claqueta_repo.png';}"
-            alt=""
-            class="clapper-img"
-          />
-        </div>
-        <div class="clapper-half clapper-half--right">
-          <img
-            src="assets/img/claqueta_repo.png"
-            onerror="var n=+(this.dataset.fb||0);this.dataset.fb=n+1;if(n===0){this.src='claqueta_repo.png';}else if(n===1){this.src='assets/img/claqueta_repo.png';}else if(n===2){this.src='claqueta_repo.png';}"
-            alt=""
-            class="clapper-img"
-          />
-        </div>
-      </div>
+  <div class="section-container">
+    <div class="editorial-essay-header">
+      <h2 class="editorial-essay-heading">¿Cuál es entonces la vía más frecuente para llegar a los Oscar?</h2>
     </div>
-  </div>
-</div>
 
-<style>
-  .break-1960-scroll-track {
-    --clapper-w: 320px;
-    --clapper-shift: 175px;
-    --clapper-init-gap: 10px;
-    --clapper-travel: 160px;
-    position: relative;
-    margin: 8px 0 14px;
-    height: calc(var(--clapper-w) * 238 / 225 + 16px + var(--clapper-travel));
-  }
-
-  .break-1960-stage {
-    --break-progress: 0;
-    position: sticky;
-    top: clamp(92px, 24vh, 210px);
-    padding: 8px 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: clip;
-  }
-
-  .break-1960-scene {
-    position: relative;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .break-1960-clapper-wrap {
-    position: relative;
-    z-index: 4;
-    width: var(--clapper-w);
-    aspect-ratio: 225 / 238;
-    flex-shrink: 0;
-    pointer-events: none;
-  }
-
-  .clapper-half {
-    position: absolute;
-    inset: 0;
-    will-change: transform;
-  }
-
-  .clapper-half--left {
-    clip-path: polygon(
-      0% 0%,
-      53% 0%,
-      48% 11%,
-      55% 19%,
-      45% 28%,
-      52% 37%,
-      41% 47%,
-      54% 55%,
-      44% 64%,
-      53% 73%,
-      41% 83%,
-      51% 92%,
-      47% 100%,
-      0% 100%
-    );
-    transform: translate3d(
-        calc((var(--clapper-init-gap) + var(--break-progress, 0) * (var(--clapper-shift) - var(--clapper-init-gap))) * -1),
-        calc(-5px * (1 - var(--break-progress, 0))),
-        0
-      )
-      rotate(calc(-2.8deg * (1 - var(--break-progress, 0))));
-  }
-
-  .clapper-half--right {
-    clip-path: polygon(
-      55% 0%,
-      100% 0%,
-      100% 100%,
-      49% 100%,
-      53% 92%,
-      43% 83%,
-      55% 73%,
-      46% 64%,
-      55% 55%,
-      44% 47%,
-      54% 37%,
-      47% 28%,
-      56% 19%,
-      50% 11%
-    );
-    transform: translate3d(
-        calc(var(--clapper-init-gap) + var(--break-progress, 0) * (var(--clapper-shift) - var(--clapper-init-gap))),
-        calc(6px * (1 - var(--break-progress, 0))),
-        0
-      )
-      rotate(calc(3.2deg * (1 - var(--break-progress, 0))));
-  }
-
-  .clapper-img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-  }
-
-  .clapper-title-slot {
-    position: absolute;
-    top: 44%;
-    bottom: 8%;
-    left: 50%;
-    width: min(280px, calc(var(--clapper-shift) * 2 - 52px));
-    transform: translateX(-50%);
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 8px;
-  }
-
-  .editorial-essay-subheading.break-1960-heading {
-    margin: 0;
-    padding: 0;
-    border-left: none;
-    text-align: center;
-    color: #c69d22;
-    font-size: clamp(1.06rem, 2.1vw, 1.5rem);
-    line-height: 1.24;
-    text-wrap: balance;
-    opacity: clamp(0, calc((var(--break-progress, 0) - 0.1) / 0.5), 1);
-    transform: scale(calc(0.86 + clamp(0, var(--break-progress, 0), 1) * 0.14));
-  }
-
-  @media (max-width: 960px) {
-    .break-1960-stage {
-      top: clamp(106px, 24vh, 180px);
-    }
-  }
-
-  @media (max-width: 760px) {
-    .break-1960-scroll-track {
-      --clapper-w: 220px;
-      --clapper-shift: 120px;
-      --clapper-init-gap: 7px;
-      --clapper-travel: 140px;
-    }
-
-    .clapper-title-slot {
-      top: 40%;
-      bottom: 6%;
-      width: calc(var(--clapper-shift) * 2 - 36px);
-    }
-  }
-
-  @media (max-width: 520px) {
-    .break-1960-scroll-track {
-      --clapper-w: 140px;
-      --clapper-shift: 84px;
-      --clapper-init-gap: 5px;
-      --clapper-travel: 120px;
-    }
-
-    .clapper-title-slot {
-      top: 34%;
-      bottom: 4%;
-      width: calc(var(--clapper-shift) * 2 - 26px);
-      padding: 0 2px;
-    }
-
-    .editorial-essay-subheading.break-1960-heading {
-      font-size: 0.86rem;
-      line-height: 1.2;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .break-1960-scroll-track {
-      height: auto;
-      margin: 14px 0 18px;
-    }
-
-    .break-1960-stage {
-      position: relative;
-      top: 0;
-      padding: 8px 0;
-    }
-
-    .clapper-half--left {
-      transform: translate3d(calc(var(--clapper-shift) * -1), 0, 0) !important;
-    }
-
-    .clapper-half--right {
-      transform: translate3d(var(--clapper-shift), 0, 0) !important;
-    }
-
-    .editorial-essay-subheading.break-1960-heading {
-      opacity: 1 !important;
-      transform: none !important;
-    }
-  }
-</style>
-
-<script>
-  (function () {
-    var track = document.getElementById('quiebre-1960');
-    var stage = document.getElementById('quiebre-1960-stage');
-    if (!track || !stage) return;
-
-    var prefersReduced =
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReduced) {
-      stage.style.setProperty('--break-progress', '1');
-      return;
-    }
-
-    var rafId = null;
-
-    function updateBreakProgress() {
-      rafId = null;
-      var rect = track.getBoundingClientRect();
-      var stickyTop = parseFloat(window.getComputedStyle(stage).top) || 0;
-      var scrollable = Math.max(1, track.offsetHeight - stage.offsetHeight);
-      var traveled = Math.max(0, stickyTop - rect.top);
-      var rawProgress = Math.min(1, traveled / scrollable);
-      var progress = Math.min(1, rawProgress / 0.85);
-      stage.style.setProperty('--break-progress', progress.toFixed(4));
-    }
-
-    function onScroll() {
-      if (rafId === null) {
-        rafId = window.requestAnimationFrame(updateBreakProgress);
-      }
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    window.addEventListener('load', updateBreakProgress);
-    updateBreakProgress();
-  })();
-</script>
-
-            <p>
-              Gracias al auge de películas británicas, principalmente con temáticas que buscaban retratar la vida cotidiana de ese país, muchas producciones realizadas en conjunto con Reino Unido, donde también se importó una gran cantidad de talento del mismo origen.
+    <div class="podium-section" id="podio">
+      <div class="viz-card">
+        <div class="viz-header">
+          <div>
+            <span class="chart-label">Podio de producción · Top 5 países</span>
+            <h3 class="viz-title">Participación de los países en la producción de las películas nominadas</h3>
+            <p class="viz-subtitle">
+              Los 5 países con mayor presencia en la producción o coproducción de las 870 películas nominadas a Mejor Actor y Mejor Actriz (1929–2026). Pasa el cursor sobre cada barra para ver el porcentaje.
             </p>
-            <p>
-              En una sola década, las películas solo estadounidenses cayeron unos treinta puntos, pasando de un 90,6% a un 58,8%. Desde aquí se comienza a observar un incremento progresivo a lo largo de las décadas de la inclusión internacional en la academia.
-            </p>
-            <p>
-              Luego de altos y bajos, con pequeños desajustes, desde los 90 en adelante, se comienza a equiparar la cancha poco a poco, hasta que en los 2000 casi se tocan: 46,9% de películas solo estadounidenses contra 45,8% de extranjeras.
-            </p>
-            <p>
-              No hay que olvidar el papel crucial que juegan las coproducciones en todo este partido. Pasaron de no existir en los años 30 a ser la mitad de las nominadas en los 2000. Cada vez más películas se hacen con financiamiento y en colaboración de varios países, lo que va volviendo difusa la línea entre lo «estadounidense» y lo «extranjero».
-            </p>
-            <p>
-              Estas colaboraciones suelen estar motivadas por distintos factores; la historia en la que está inspirada el filme es de algún país en particular, ya sea folklore, leyenda, historia, etc. O la película fue grabada en dicho país.
-            </p>
-            <p>
-              Al ser Estados Unidos el creador de estos premios, naturalmente es uno de los principales involucrados en las nominaciones a lo largo de la historia. Por lo que estamos visualizando una acumulación a lo largo del tiempo de las producciones en las que el país norteamericano se ha visto involucrado.
-            </p>
-            <p>
-              Entonces, ¿se han alineado las producciones tanto estadounidenses como extranjeras? Sí, y bastante, hasta el punto de que caminan a la par y se comienza a volver difusa la distinción. Pasamos de una competencia casi sin participación internacional a una donde se entrelazan y trabajan en colaboración.
-            </p>
-            <p>
-              Los Oscar se han internacionalizado mucho más de lo que eran hace cien años. Sin embargo, Estados Unidos sigue siendo el dueño de casa y su industria conserva un papel central en ese recorrido.
-            </p>
-            <p>
-              Porque llegar a Hollywood desde el extranjero no siempre significa hacerlo desde afuera. Como algunos casos lo evidencian, muchas producciones internacionales encuentran su camino hacia la Academia a través del idioma inglés, las coproducciones o los vínculos con la industria estadounidense.
-            </p>
-            <p>Y algo similar ocurre con sus intérpretes. Un ejemplo es la actual ganadora de los Oscar, Jessie Buckley.</p>
-          </article>
+          </div>
         </div>
-      </section>
+        <div class="podium-chart-scroll">
+          <div class="podium-chart-box" id="podium-stage" aria-label="Gráfico de barras adaptado en podio de los 5 países productores">
+            <div class="podium-gridlines" aria-hidden="true">
+              <span class="podium-gridline" style="bottom: 100%;"></span>
+              <span class="podium-gridline" style="bottom: 75%;"></span>
+              <span class="podium-gridline" style="bottom: 50%;"></span>
+              <span class="podium-gridline" style="bottom: 25%;"></span>
+              <span class="podium-gridline podium-gridline--zero" style="bottom: 0%;"></span>
+            </div>
+            <div class="podium-stage">
+              <!-- 1.er lugar -->
+              <div class="podium-column is-rank-1" aria-label="1.° lugar: Estados Unidos, 746 películas, 85,7% del total">
+                <div class="podium-country-meta" data-percent="85,7% del total">
+                  <div class="podium-country-heading">
+                    <img
+                      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Crect width='36' height='24' fill='%23B22234'/%3E%3Crect y='1.85' width='36' height='1.85' fill='%23FFF'/%3E%3Crect y='5.54' width='36' height='1.85' fill='%23FFF'/%3E%3Crect y='9.23' width='36' height='1.85' fill='%23FFF'/%3E%3Crect y='12.92' width='36' height='1.85' fill='%23FFF'/%3E%3Crect y='16.62' width='36' height='1.85' fill='%23FFF'/%3E%3Crect y='20.31' width='36' height='1.85' fill='%23FFF'/%3E%3Crect width='15.2' height='12.92' fill='%233C3B6E'/%3E%3Cg fill='%23FFF'%3E%3Ccircle cx='3' cy='2.4' r='.7'/%3E%3Ccircle cx='7.5' cy='2.4' r='.7'/%3E%3Ccircle cx='12' cy='2.4' r='.7'/%3E%3Ccircle cx='5.2' cy='5' r='.7'/%3E%3Ccircle cx='9.8' cy='5' r='.7'/%3E%3Ccircle cx='3' cy='7.6' r='.7'/%3E%3Ccircle cx='7.5' cy='7.6' r='.7'/%3E%3Ccircle cx='12' cy='7.6' r='.7'/%3E%3Ccircle cx='5.2' cy='10.2' r='.7'/%3E%3Ccircle cx='9.8' cy='10.2' r='.7'/%3E%3C/g%3E%3C/svg%3E"
+                      alt="Bandera de Estados Unidos"
+                      class="podium-flag"
+                      width="26"
+                      height="17"
+                    />
+                    <span class="podium-country-name">Estados Unidos</span>
+                  </div>
+                  <span class="podium-country-count">746 películas</span>
+                </div>
+                <div class="podium-bar-slot" style="--bar-height: 235px;">
+                  <div class="podium-pedestal">
+                    <span class="podium-rank">1.°</span>
+                  </div>
+                </div>
+              </div>
+              <!-- 2.º lugar -->
+              <div class="podium-column is-rank-2" aria-label="2.° lugar: Reino Unido, 180 películas, 20,7% del total">
+                <div class="podium-country-meta" data-percent="20,7% del total">
+                  <div class="podium-country-heading">
+                    <img
+                      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3CclipPath id='c'%3E%3Crect width='36' height='24'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='36' height='24' fill='%23012169'/%3E%3Cpath d='M0 0L36 24M36 0L0 24' stroke='%23FFF' stroke-width='4.8'/%3E%3Cpath d='M0 0L36 24M36 0L0 24' stroke='%23C8102E' stroke-width='2.6'/%3E%3Cpath d='M18 0V24M0 12H36' stroke='%23FFF' stroke-width='8'/%3E%3Cpath d='M18 0V24M0 12H36' stroke='%23C8102E' stroke-width='4.6'/%3E%3C/g%3E%3C/svg%3E"
+                      alt="Bandera de Reino Unido"
+                      class="podium-flag"
+                      width="26"
+                      height="17"
+                    />
+                    <span class="podium-country-name">Reino Unido</span>
+                  </div>
+                  <span class="podium-country-count">180 películas</span>
+                </div>
+                <div class="podium-bar-slot" style="--bar-height: 185px;">
+                  <div class="podium-pedestal">
+                    <span class="podium-rank">2.°</span>
+                  </div>
+                </div>
+              </div>
+              <!-- 3.er lugar -->
+              <div class="podium-column is-rank-3" aria-label="3.° lugar: Francia, 50 películas, 5,7% del total">
+                <div class="podium-country-meta" data-percent="5,7% del total">
+                  <div class="podium-country-heading">
+                    <img
+                      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Crect width='12' height='24' fill='%23002395'/%3E%3Crect x='12' width='12' height='24' fill='%23FFF'/%3E%3Crect x='24' width='12' height='24' fill='%23ED2939'/%3E%3C/svg%3E"
+                      alt="Bandera de Francia"
+                      class="podium-flag"
+                      width="26"
+                      height="17"
+                    />
+                    <span class="podium-country-name">Francia</span>
+                  </div>
+                  <span class="podium-country-count">50 películas</span>
+                </div>
+                <div class="podium-bar-slot" style="--bar-height: 145px;">
+                  <div class="podium-pedestal">
+                    <span class="podium-rank">3.°</span>
+                  </div>
+                </div>
+              </div>
+              <!-- 4.º lugar -->
+              <div class="podium-column is-rank-4" aria-label="4.° lugar: Alemania, 22 películas, 2,5% del total">
+                <div class="podium-country-meta" data-percent="2,5% del total">
+                  <div class="podium-country-heading">
+                    <img
+                      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Crect width='36' height='8' fill='%23000'/%3E%3Crect y='8' width='36' height='8' fill='%23DD0000'/%3E%3Crect y='16' width='36' height='8' fill='%23FFCE00'/%3E%3C/svg%3E"
+                      alt="Bandera de Alemania"
+                      class="podium-flag"
+                      width="26"
+                      height="17"
+                    />
+                    <span class="podium-country-name">Alemania</span>
+                  </div>
+                  <span class="podium-country-count">22 películas</span>
+                </div>
+                <div class="podium-bar-slot" style="--bar-height: 112px;">
+                  <div class="podium-pedestal">
+                    <span class="podium-rank">4.°</span>
+                  </div>
+                </div>
+              </div>
+              <!-- 5.º lugar -->
+              <div class="podium-column is-rank-5" aria-label="5.° lugar: Canadá, 22 películas, 2,5% del total">
+                <div class="podium-country-meta" data-percent="2,5% del total">
+                  <div class="podium-country-heading">
+                    <img
+                      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24'%3E%3Crect width='9' height='24' fill='%23D80621'/%3E%3Crect x='9' width='18' height='24' fill='%23FFF'/%3E%3Crect x='27' width='9' height='24' fill='%23D80621'/%3E%3Cpath fill='%23D80621' d='M18 4.4l1.2 2.4 2.2-.5-.8 2.8 2.1-.3-.6 1.4 1.8.8-1.9 1.6.4 1.3-2.6-.3-.2 2.2-.8-.2v2.4h-1.6v-2.4l-.8.2-.2-2.2-2.6.3.4-1.3-1.9-1.6 1.8-.8-.6-1.4 2.1.3-.8-2.8 2.2.5z'/%3E%3C/svg%3E"
+                      alt="Bandera de Canadá"
+                      class="podium-flag"
+                      width="26"
+                      height="17"
+                    />
+                    <span class="podium-country-name">Canadá</span>
+                  </div>
+                  <span class="podium-country-count">22 películas</span>
+                </div>
+                <div class="podium-bar-slot" style="--bar-height: 88px;">
+                  <div class="podium-pedestal">
+                    <span class="podium-rank">5.°</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="podium-footnote"></p>
+      </div>
+      <script>
+        (function () {
+          var stage = document.getElementById('podium-stage');
+          if (!stage) return;
+          var cols = stage.querySelectorAll('.podium-column');
+          cols.forEach(function (col) {
+            col.addEventListener('click', function (e) {
+              e.stopPropagation();
+              var open = col.classList.contains('is-tooltip-open');
+              cols.forEach(function (c) { c.classList.remove('is-tooltip-open'); });
+              if (!open) col.classList.add('is-tooltip-open');
+            });
+          });
+          document.addEventListener('click', function () {
+            cols.forEach(function (c) { c.classList.remove('is-tooltip-open'); });
+          });
+          var reveal = function () {
+            requestAnimationFrame(function () {
+              stage.classList.remove('is-waiting');
+            });
+          };
+          stage.classList.add('is-waiting');
+          void stage.offsetHeight;
+          if ('IntersectionObserver' in window) {
+            var obs = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  reveal();
+                  obs.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.15 });
+            obs.observe(stage);
+          } else {
+            reveal();
+          }
+        })();
+      </script>
+    </div>
+
+    <article class="editorial-essay">
+      <p>
+        En estos gráficos, se resumen casi cien años de premios; si bien al inicio las producciones eran casi por completo de origen estadounidense, a medida que se fue internacionalizando la premiación, permitió que otros países tuvieran su espacio en la pantalla grande, comenzaron las coproducciones.
+      </p>
+      <p>
+        Si bien se expandió la parrilla de países en los Oscar, en muchas producciones conjuntas el país norteamericano se hacía presente, por lo que termina sumando otra nominación más a su lista. Permitiendo así que se quede con el 71,15% de producciones exclusivamente estadounidenses y el 85,7% si se consideran sus coproducciones.
+      </p>
+      <p>
+        Durante los primeros años de los Oscar, casi de forma segura, si una película competía, era estadounidense. Esto principalmente debido a que es el país que dio origen a estos premios, en una forma en que el mismo círculo de Hollywood tenía para reconocerse y felicitarse entre ellos. Con el tiempo, el mercado del cine comenzó a expandir sus fronteras y producir sus películas a lo largo del mundo.
+      </p>
+
+      <div class="break-1960-scroll-track" id="quiebre-1960">
+        <div class="break-1960-stage" id="quiebre-1960-stage">
+          <div class="break-1960-scene">
+            <div class="clapper-title-slot">
+              <h3 class="editorial-essay-subheading break-1960-heading">
+                En la década de 1960, hubo un evidente quiebre
+              </h3>
+            </div>
+            <div class="break-1960-clapper-wrap" aria-hidden="true">
+              <div class="clapper-half clapper-half--left">
+                <img
+                  src="assets/img/claqueta_repo.png"
+                  onerror="var n=+(this.dataset.fb||0);this.dataset.fb=n+1;if(n===0){this.src='claqueta_repo.png';}else if(n===1){this.src='assets/img/claqueta_repo.png';}else if(n===2){this.src='claqueta_repo.png';}"
+                  alt=""
+                  class="clapper-img"
+                />
+              </div>
+              <div class="clapper-half clapper-half--right">
+                <img
+                  src="assets/img/claqueta_repo.png"
+                  onerror="var n=+(this.dataset.fb||0);this.dataset.fb=n+1;if(n===0){this.src='claqueta_repo.png';}else if(n===1){this.src='assets/img/claqueta_repo.png';}else if(n===2){this.src='claqueta_repo.png';}"
+                  alt=""
+                  class="clapper-img"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <style>
+        .break-1960-scroll-track {
+          --clapper-w: 320px;
+          --clapper-shift: 175px;
+          --clapper-init-gap: 10px;
+          --clapper-travel: 160px;
+          position: relative;
+          margin: 8px 0 14px;
+          height: calc(var(--clapper-w) * 238 / 225 + 16px + var(--clapper-travel));
+        }
+        .break-1960-stage {
+          --break-progress: 0;
+          position: sticky;
+          top: clamp(92px, 24vh, 210px);
+          padding: 8px 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: clip;
+        }
+        .break-1960-scene {
+          position: relative;
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .break-1960-clapper-wrap {
+          position: relative;
+          z-index: 4;
+          width: var(--clapper-w);
+          aspect-ratio: 225 / 238;
+          flex-shrink: 0;
+          pointer-events: none;
+        }
+        .clapper-half {
+          position: absolute;
+          inset: 0;
+          will-change: transform;
+        }
+        .clapper-half--left {
+          clip-path: polygon(
+            0% 0%,
+            53% 0%,
+            48% 11%,
+            55% 19%,
+            45% 28%,
+            52% 37%,
+            41% 47%,
+            54% 55%,
+            44% 64%,
+            53% 73%,
+            41% 83%,
+            51% 92%,
+            47% 100%,
+            0% 100%
+          );
+          transform: translate3d(
+            calc((var(--clapper-init-gap) + var(--break-progress, 0) * (var(--clapper-shift) - var(--clapper-init-gap))) * -1),
+            calc(-5px * (1 - var(--break-progress, 0))),
+            0
+          )
+          rotate(calc(-2.8deg * (1 - var(--break-progress, 0))));
+        }
+        .clapper-half--right {
+          clip-path: polygon(
+            55% 0%,
+            100% 0%,
+            100% 100%,
+            49% 100%,
+            53% 92%,
+            43% 83%,
+            55% 73%,
+            46% 64%,
+            55% 55%,
+            44% 47%,
+            54% 37%,
+            47% 28%,
+            56% 19%,
+            50% 11%
+          );
+          transform: translate3d(
+            calc(var(--clapper-init-gap) + var(--break-progress, 0) * (var(--clapper-shift) - var(--clapper-init-gap))),
+            calc(6px * (1 - var(--break-progress, 0))),
+            0
+          )
+          rotate(calc(3.2deg * (1 - var(--break-progress, 0))));
+        }
+        .clapper-img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          display: block;
+        }
+        .clapper-title-slot {
+          position: absolute;
+          top: 44%;
+          bottom: 8%;
+          left: 50%;
+          width: min(280px, calc(var(--clapper-shift) * 2 - 52px));
+          transform: translateX(-50%);
+          z-index: 2;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0 8px;
+        }
+        .editorial-essay-subheading.break-1960-heading {
+          margin: 0;
+          padding: 0;
+          border-left: none;
+          text-align: center;
+          color: #c69d22;
+          font-size: clamp(1.06rem, 2.1vw, 1.5rem);
+          line-height: 1.24;
+          text-wrap: balance;
+          opacity: clamp(0, calc((var(--break-progress, 0) - 0.1) / 0.5), 1);
+          transform: scale(calc(0.86 + clamp(0, var(--break-progress, 0), 1) * 0.14));
+        }
+        @media (max-width: 960px) {
+          .break-1960-stage {
+            top: clamp(106px, 24vh, 180px);
+          }
+        }
+        @media (max-width: 760px) {
+          .break-1960-scroll-track {
+            --clapper-w: 220px;
+            --clapper-shift: 120px;
+            --clapper-init-gap: 7px;
+            --clapper-travel: 140px;
+          }
+          .clapper-title-slot {
+            top: 40%;
+            bottom: 6%;
+            width: calc(var(--clapper-shift) * 2 - 36px);
+          }
+        }
+        @media (max-width: 520px) {
+          .break-1960-scroll-track {
+            --clapper-w: 140px;
+            --clapper-shift: 84px;
+            --clapper-init-gap: 5px;
+            --clapper-travel: 120px;
+          }
+          .clapper-title-slot {
+            top: 34%;
+            bottom: 4%;
+            width: calc(var(--clapper-shift) * 2 - 26px);
+            padding: 0 2px;
+          }
+          .editorial-essay-subheading.break-1960-heading {
+            font-size: 0.86rem;
+            line-height: 1.2;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .break-1960-scroll-track {
+            height: auto;
+            margin: 14px 0 18px;
+          }
+          .break-1960-stage {
+            position: relative;
+            top: 0;
+            padding: 8px 0;
+          }
+          .clapper-half--left {
+            transform: translate3d(calc(var(--clapper-shift) * -1), 0, 0) !important;
+          }
+          .clapper-half--right {
+            transform: translate3d(var(--clapper-shift), 0, 0) !important;
+          }
+          .editorial-essay-subheading.break-1960-heading {
+            opacity: 1 !important;
+            transform: none !important;
+          }
+        }
+      </style>
+      <script>
+        (function () {
+          var track = document.getElementById('quiebre-1960');
+          var stage = document.getElementById('quiebre-1960-stage');
+          if (!track || !stage) return;
+          var prefersReduced =
+            window.matchMedia &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (prefersReduced) {
+            stage.style.setProperty('--break-progress', '1');
+            return;
+          }
+          var rafId = null;
+          function updateBreakProgress() {
+            rafId = null;
+            var rect = track.getBoundingClientRect();
+            var stickyTop = parseFloat(window.getComputedStyle(stage).top) || 0;
+            var scrollable = Math.max(1, track.offsetHeight - stage.offsetHeight);
+            var traveled = Math.max(0, stickyTop - rect.top);
+            var rawProgress = Math.min(1, traveled / scrollable);
+            var progress = Math.min(1, rawProgress / 0.85);
+            stage.style.setProperty('--break-progress', progress.toFixed(4));
+          }
+          function onScroll() {
+            if (rafId === null) {
+              rafId = window.requestAnimationFrame(updateBreakProgress);
+            }
+          }
+          window.addEventListener('scroll', onScroll, { passive: true });
+          window.addEventListener('resize', onScroll, { passive: true });
+          window.addEventListener('load', updateBreakProgress);
+          updateBreakProgress();
+        })();
+      </script>
+
+      <p>
+        Gracias al auge de películas británicas, principalmente con temáticas que buscaban retratar la vida cotidiana de ese país, muchas producciones realizadas en conjunto con Reino Unido, donde también se importó una gran cantidad de talento del mismo origen.
+      </p>
+      <p>
+        En una sola década, las películas solo estadounidenses cayeron unos treinta puntos, pasando de un 90,6% a un 58,8%. Desde aquí se comienza a observar un incremento progresivo a lo largo de las décadas de la inclusión internacional en la academia.
+      </p>
+      <p>
+        Luego de altos y bajos, con pequeños desajustes, desde los 90 en adelante, se comienza a equiparar la cancha poco a poco, hasta que en los 2000 casi se tocan: 46,9% de películas solo estadounidenses contra 45,8% de extranjeras.
+      </p>
+      <p>
+        No hay que olvidar el papel crucial que juegan las coproducciones en todo este partido. Pasaron de no existir en los años 30 a ser la mitad de las nominadas en los 2000. Cada vez más películas se hacen con financiamiento y en colaboración de varios países, lo que va volviendo difusa la línea entre lo «estadounidense» y lo «extranjero».
+      </p>
+      <p>
+        Estas colaboraciones suelen estar motivadas por distintos factores; la historia en la que está inspirada el filme es de algún país en particular, ya sea folklore, leyenda, historia, etc. O la película fue grabada en dicho país.
+      </p>
+      <p>
+        Al ser Estados Unidos el creador de estos premios, naturalmente es uno de los principales involucrados en las nominaciones a lo largo de la historia. Por lo que estamos visualizando una acumulación a lo largo del tiempo de las producciones en las que el país norteamericano se ha visto involucrado.
+      </p>
+      <p>
+        Entonces, ¿se han alineado las producciones tanto estadounidenses como extranjeras? Sí, y bastante, hasta el punto de que caminan a la par y se comienza a volver difusa la distinción. Pasamos de una competencia casi sin participación internacional a una donde se entrelazan y trabajan en colaboración.
+      </p>
+      <p>
+        Los Oscar se han internacionalizado mucho más de lo que eran hace cien años. Sin embargo, Estados Unidos sigue siendo el dueño de casa y su industria conserva un papel central en ese recorrido.
+      </p>
+      <p>
+        Porque llegar a Hollywood desde el extranjero no siempre significa hacerlo desde afuera. Como algunos casos lo evidencian, muchas producciones internacionales encuentran su camino hacia la Academia a través del idioma inglés, las coproducciones o los vínculos con la industria estadounidense.
+      </p>
+      <p>Y algo similar ocurre con sus intérpretes. Un ejemplo es la actual ganadora de los Oscar, Jessie Buckley.</p>
+    </article>
+  </div>
+</section>
 
 <div class="youtube-wrap">
   <iframe width="560" height="315" src="https://www.youtube.com/embed/1pStRmRrfmw?si=cwzfexrRRb7YQcuk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
