@@ -139,7 +139,7 @@
             </p>
           </div>
 
-          <!-- Gráfico de Flourish integrado en tarjeta de alfombra roja -->
+          <!-- Gráfico 2 integrado en tarjeta de alfombra roja -->
           <div class="carpet-viz-card flourish-card">
             <div class="viz-header">
               <div>
@@ -160,8 +160,8 @@
                           + '</div>');
           throw error;
       }
-      const el = document.getElementById('vis');
-      vegaEmbed("#vis", spec, embedOpt)
+      const el = document.getElementById('vis-2');
+      vegaEmbed("#vis-2", spec, embedOpt)
         .catch(error => showError(el, error));
     })(vegaEmbed);
 
