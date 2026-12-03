@@ -1673,21 +1673,30 @@ button {
   border: 0;
 }
 
-.vis-vale-wrap,
-#vis_vale,
-#vis_vale.vega-embed {
-  width: fit-content;
-  max-width: 100%;
-  border-radius: 14px;
-  overflow: hidden;
-}
+  .vis-vale-wrap {
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin: 24px auto !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+  }
 
-#vis_vale canvas,
-#vis_vale svg {
-  border-radius: 18px !important;
-  display: block;
-  max-width: 100%;
-}
+  #vis_vale,
+  #vis_vale.vega-embed {
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+  }
+
+  #vis_vale canvas,
+  #vis_vale svg {
+    border-radius: 16px !important;
+    display: block !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
 
 /* Capas de la alfombra roja: la alfombra siempre al fondo */
 .carpet-section {
