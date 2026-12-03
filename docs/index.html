@@ -640,8 +640,7 @@
         },
         "title": {
           "text": isMobile
-            ? ["¿Qué premio internacional impulsa", "más nominados al Óscar?"]
-            : "¿Qué premio internacional impulsa más nominados al Óscar?",
+            ["¿Qué premio internacional impulsa más nominados a los Oscar?"],
           "anchor": "start",
           "frame": "bounds",
           "color": "#C69D22",
@@ -650,11 +649,7 @@
           "lineHeight": isMobile ? 21 : 27,
           "offset": 18,
           "subtitle": isMobile
-            ? [
-                "De los nominados a los festivales",
-                "internacionales, ¿cuántos llegan a",
-                "competir por la estatuilla de la Academia?"
-              ]
+
             : [
                 "De los nominados a los festivales internacionales, ¿cuántos llegan a competir por la estatuilla de la Academia?"
               ],
@@ -667,11 +662,11 @@
         "data": {"name": "data-festivales-oscar-2026"},
         "datasets": {
           "data-festivales-oscar-2026": [
-            {"Festival": "Cannes", "Circuito": "Festivales europeos", "Porcentaje": 22, "Etiqueta": "22  (37 de 169)"},
-            {"Festival": "Venecia", "Circuito": "Festivales europeos", "Porcentaje": 21, "Etiqueta": "21  (27 de 126)"},
-            {"Festival": "Berlín", "Circuito": "Festivales europeos", "Porcentaje": 17, "Etiqueta": "17  (23 de 132)"},
-            {"Festival": "BAFTA", "Circuito": "Festivales anglosajones", "Porcentaje": 74, "Etiqueta": "74  (132 de 178)"},
-            {"Festival": "Globo de Oro", "Circuito": "Festivales anglosajones", "Porcentaje": 79, "Etiqueta": "79  (255 de 322)"}
+            {"Festival": "Cannes", "Circuito": "Festivales europeos", "Porcentaje": 22%, "Etiqueta": "22%"},
+            {"Festival": "Venecia", "Circuito": "Festivales europeos", "Porcentaje": 21%, "Etiqueta": "21%"},
+            {"Festival": "Berlín", "Circuito": "Festivales europeos", "Porcentaje": 17%, "Etiqueta": "17%"},
+            {"Festival": "BAFTA", "Circuito": "Festivales anglosajones", "Porcentaje": 74%, "Etiqueta": "74%"},
+            {"Festival": "Globo de Oro", "Circuito": "Festivales anglosajones", "Porcentaje": 79%, "Etiqueta": "79%"}
           ]
         },
         "layer": [
@@ -703,9 +698,9 @@
                 }
               },
               "tooltip": [
-                {"field": "Festival", "type": "nominal", "title": "Premio / Festival"},
+                {"field": "Festival", "type": "nominal", "title": "Festival"},
                 {"field": "Circuito", "type": "nominal", "title": "Circuito"},
-                {"field": "Etiqueta", "type": "nominal", "title": "Nominados al Óscar"}
+                {"field": "Etiqueta", "type": "nominal", "title": "Cantidad"}
               ],
               "x": {
                 "axis": {
@@ -736,7 +731,7 @@
                   "ticks": false
                 },
                 "field": "Festival",
-                "sort": ["Cannes", "Venecia", "Berlín", "BAFTA", "Globo de Oro"],
+                "sort": ["Cannes", "Venecia", "Berlín", "BAFTA", "Globos de Oro"],
                 "title": null,
                 "type": "nominal"
               }
@@ -756,7 +751,7 @@
               "x": {"field": "Porcentaje", "type": "quantitative"},
               "y": {
                 "field": "Festival",
-                "sort": ["Cannes", "Venecia", "Berlín", "BAFTA", "Globo de Oro"],
+                "sort": ["Cannes", "Venecia", "Berlín", "BAFTA", "Globos de Oro"],
                 "type": "nominal"
               }
             },
@@ -776,7 +771,7 @@
               "x": {"field": "Porcentaje", "type": "quantitative"},
               "y": {
                 "field": "Festival",
-                "sort": ["Cannes", "Venecia", "Berlín", "BAFTA", "Globo de Oro"],
+                "sort": ["Cannes", "Venecia", "Berlín", "BAFTA", "Globos de Oro"],
                 "type": "nominal"
               }
             },
