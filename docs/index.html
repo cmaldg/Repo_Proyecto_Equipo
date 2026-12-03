@@ -238,91 +238,156 @@
                 </svg>
               </button>
 
-              <!--
-                CARRUSEL EDITABLE DIRECTAMENTE EN HTML
-                Puedes editar libremente los textos de cada <article class="story-card">
-                sin tocar el archivo JavaScript.
-              -->
-              <div class="carousel-track" id="actors-carousel-track">
-                <!-- Caso 1 -->
-                <article class="story-card is-focal">
-                  <h3 class="story-card-title">1. El actor suizo Emil Jannings</h3>
-                  <p class="story-card-body">
-                    Consagrado en el cine alemán, llegó a Hollywood en 1926 contratado por Paramount sin trayectoria previa en EE. UU. En 1929 ganó el primer Oscar a Mejor Actor por dos cintas mudas estadounidenses: The Last Command y The Way of All Flesh. Al llegar el cine sonoro, su fuerte acento alemán limitó sus papeles y regresó a Europa.
-                  </p>
-                  <div class="story-card-fact">
-                    Primer ganador de Mejor Actor (1929) en cine mudo estadounidense.
-                  </div>
-                </article>
+              <!-- Carrusel de 5 casos históricos -->
+<div class="carousel-wrapper" aria-label="Casos históricos de intérpretes extranjeros">
+  <div class="carousel-stage">
+    <button
+      type="button"
+      class="carousel-edge-btn carousel-edge-btn--prev"
+      id="carousel-prev-btn"
+      aria-label="Historia anterior"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M15 18L9 12L15 6"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
 
-                <!-- Caso 2 -->
-                <article class="story-card">
-                  <h3 class="story-card-title">2. La actriz canadiense Mary Pickford</h3>
-                  <p class="story-card-body">
-                    Nacida en Toronto, trabajaba en el cine estadounidense desde 1909 y cofundó United Artists y la propia Academia. En 1930 se convirtió en la primera extranjera en ganar Mejor Actriz por Coquette (1929), su primer filme sonoro y producción de EE. UU. Al ser anglófona, el idioma nunca fue una barrera.
-                  </p>
-                  <div class="story-card-fact">
-                    Única nominación y triunfo en 1930 con producción estadounidense en inglés.
-                  </div>
-                </article>
-
-                <!-- Caso 3 -->
-                <article class="story-card is-carousel-hidden">
-                  <h3 class="story-card-title">3. El caso de Merle Oberon</h3>
-                  <p class="story-card-body">
-                    Nacida en Bombay con ascendencia anglo-india, ocultó su origen y construyó una biografía falsa afirmando haber nacido en Tasmania como actriz blanca para esquivar prejuicios raciales. En 1936 fue nominada a Mejor Actriz por The Dark Angel (EE. UU.). Suele citarse con cautela como la primera nominada de origen asiático.
-                  </p>
-                  <div class="story-card-fact">
-                    Nominada en 1936 por The Dark Angel tras ocultar su identidad.
-                  </div>
-                </article>
-
-                <!-- Caso 4 -->
-                <article class="story-card is-carousel-hidden">
-                  <h3 class="story-card-title">4. La vía estadounidense: Ana de Armas</h3>
-                  <p class="story-card-body">
-                    Nacida en La Habana, se mudó a España a los 18 años y saltó a la fama en El internado. Hacia 2014 emigró a Los Ángeles tras estudiar inglés, debutando con Knock Knock (2015). En 2023 logró su primera nominación al Oscar a Mejor Actriz por Blonde (2022), producción estadounidense de Netflix en inglés.
-                  </p>
-                  <div class="story-card-fact">
-                    Nominada en 2023 por Blonde (EE. UU.); no obtuvo la estatuilla.
-                  </div>
-                </article>
-
-                <!-- Caso 5 -->
-                <article class="story-card">
-                  <h3 class="story-card-title">5. La excepción: Antonio Banderas</h3>
-                  <p class="story-card-body">
-                    Tras consolidarse en España con Pedro Almodóvar, dio el salto a Hollywood en los años 90 (Philadelphia, La máscara del Zorro) aprendiendo inglés para trabajar en la industria. Sin embargo, su única nominación al Oscar a Mejor Actor llegó en 2020 por Dolor y gloria (2019), producción española filmada en español.
-                  </p>
-                  <div class="story-card-fact">
-                    Nominado en 2020 en idioma español por Dolor y gloria; no ganó.
-                  </div>
-                </article>
-              </div>
-
-              <button
-                type="button"
-                class="carousel-edge-btn carousel-edge-btn--next"
-                id="carousel-next-btn"
-                aria-label="Siguiente historia"
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path
-                    d="M9 18L15 12L9 6"
-                    stroke="currentColor"
-                    stroke-width="2.4"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </button>
-            </div>
-
-            <div class="carousel-footer">
-              <span class="carousel-counter" id="carousel-counter">1 / 5</span>
-              <div class="carousel-dots" id="carousel-dots" aria-label="Selector de casos"></div>
-            </div>
+    <div class="carousel-track" id="actors-carousel-track">
+      <!-- Caso 1 -->
+      <article class="story-card is-focal" style="order: 2;" aria-current="true">
+        <div class="story-card-character" aria-hidden="false">
+          <img
+            src="assets/img/carrusel/emil_jannings_oficial.png"
+            data-actor="emil_jannings_oficial"
+            alt="Ilustración de cuerpo completo de Emil Jannings"
+            class="story-card-character-img"
+          />
+        </div>
+        <div class="story-card-content">
+          <h3 class="story-card-title">1. El actor suizo Emil Jannings</h3>
+          <p class="story-card-body">
+            Consagrado en el cine alemán, llegó a Hollywood en 1926 contratado por Paramount sin trayectoria previa en EE. UU. En 1929 ganó el primer Oscar a Mejor Actor por dos cintas mudas estadounidenses: The Last Command y The Way of All Flesh. Al llegar el cine sonoro, su fuerte acento alemán limitó sus papeles y regresó a Europa.
+          </p>
+          <div class="story-card-fact">
+            Primer ganador de Mejor Actor (1929) en cine mudo estadounidense.
           </div>
+        </div>
+      </article>
+
+      <!-- Caso 2 -->
+      <article class="story-card" style="order: 3;">
+        <div class="story-card-character" aria-hidden="true">
+          <img
+            src="assets/img/carrusel/mary_pickford_oficial.png"
+            data-actor="mary_pickford_oficial"
+            alt="Ilustración de cuerpo completo de Mary Pickford"
+            class="story-card-character-img"
+          />
+        </div>
+        <div class="story-card-content">
+          <h3 class="story-card-title">2. La actriz canadiense Mary Pickford</h3>
+          <p class="story-card-body">
+            Nacida en Toronto, trabajaba en el cine estadounidense desde 1909 y cofundó United Artists y la propia Academia. En 1930 se convirtió en la primera extranjera en ganar Mejor Actriz por Coquette (1929), su primer filme sonoro y producción de EE. UU. Al ser anglófona, el idioma nunca fue una barrera.
+          </p>
+          <div class="story-card-fact">
+            Única nominación y triunfo en 1930 con producción estadounidense en inglés.
+          </div>
+        </div>
+      </article>
+
+      <!-- Caso 3 -->
+      <article class="story-card is-carousel-hidden">
+        <div class="story-card-character" aria-hidden="true">
+          <img
+            src="assets/img/carrusel/merle_oberon_oficial.png"
+            data-actor="merle_oberon_oficial"
+            alt="Ilustración de cuerpo completo de Merle Oberon"
+            class="story-card-character-img"
+          />
+        </div>
+        <div class="story-card-content">
+          <h3 class="story-card-title">3. El caso de Merle Oberon</h3>
+          <p class="story-card-body">
+            Nacida en Bombay con ascendencia anglo-india, ocultó su origen y construyó una biografía falsa afirmando haber nacido en Tasmania como actriz blanca para esquivar prejuicios raciales. En 1936 fue nominada a Mejor Actriz por The Dark Angel (EE. UU.). Suele citarse con cautela como la primera nominada de origen asiático.
+          </p>
+          <div class="story-card-fact">
+            Nominada en 1936 por The Dark Angel tras ocultar su identidad.
+          </div>
+        </div>
+      </article>
+
+      <!-- Caso 4 -->
+      <article class="story-card is-carousel-hidden">
+        <div class="story-card-character" aria-hidden="true">
+          <img
+            src="assets/img/carrusel/ana_de_armas_oficial.png"
+            data-actor="ana_de_armas_oficial"
+            alt="Ilustración de cuerpo completo de Ana de Armas"
+            class="story-card-character-img"
+          />
+        </div>
+        <div class="story-card-content">
+          <h3 class="story-card-title">4. La vía estadounidense: Ana de Armas</h3>
+          <p class="story-card-body">
+            Nacida en La Habana, se mudó a España a los 18 años y saltó a la fama en El internado. Hacia 2014 emigró a Los Ángeles tras estudiar inglés, debutando con Knock Knock (2015). En 2023 logró su primera nominación al Oscar a Mejor Actriz por Blonde (2022), producción estadounidense de Netflix en inglés.
+          </p>
+          <div class="story-card-fact">
+            Nominada en 2023 por Blonde (EE. UU.); no obtuvo la estatuilla.
+          </div>
+        </div>
+      </article>
+
+      <!-- Caso 5 -->
+      <article class="story-card" style="order: 1;">
+        <div class="story-card-character" aria-hidden="true">
+          <img
+            src="assets/img/carrusel/antonio_banderas_oficial.png"
+            data-actor="antonio_banderas_oficial"
+            alt="Ilustración de cuerpo completo de Antonio Banderas"
+            class="story-card-character-img"
+          />
+        </div>
+        <div class="story-card-content">
+          <h3 class="story-card-title">5. La excepción: Antonio Banderas</h3>
+          <p class="story-card-body">
+            Tras consolidarse en España con Pedro Almodóvar, dio el salto a Hollywood en los años 90 (Philadelphia, La máscara del Zorro) aprendiendo inglés para trabajar en la industria. Sin embargo, su única nominación al Oscar a Mejor Actor llegó en 2020 por Dolor y gloria (2019), producción española filmada en español.
+          </p>
+          <div class="story-card-fact">
+            Nominado en 2020 en idioma español por Dolor y gloria; no ganó.
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <button
+      type="button"
+      class="carousel-edge-btn carousel-edge-btn--next"
+      id="carousel-next-btn"
+      aria-label="Siguiente historia"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M9 18L15 12L9 6"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <div class="carousel-footer">
+    <span class="carousel-counter" id="carousel-counter">1 / 5</span>
+    <div class="carousel-dots" id="carousel-dots" aria-label="Selector de casos"></div>
+  </div>
+</div>
 
           <!-- Par 1 y Par 2: Listados 2026 con ilustraciones PNG intactas -->
           <div class="nominees-showcase-grid" id="nominados-lista-2026">
@@ -700,7 +765,7 @@
                La diferencia aparece al observar los resultados de cinco certámenes entre 1933 y 2026. La base reúne 927 registros de premios de actuación protagónica femenina y masculina, correspondientes a Cannes, Venecia, Berlín, los Globos de Oro y los BAFTA. De ese universo, los reconocimientos entregados por los tres grandes festivales europeos tuvieron un recorrido distinto al de los premios de la temporada anglosajona.
                En Cannes, Venecia y Berlín, cerca de dos de cada diez actuaciones premiadas consiguieron una nominación al Oscar. Entre los Globos de Oro y los BAFTA, en cambio, la proporción se acerca a ocho de cada diez. La distancia no es menor. Los festivales europeos pueden dar visibilidad internacional a una interpretación, pero ese reconocimiento no necesariamente se traduce en una candidatura en Hollywood.
               </p>
-              
+
              <div class="vis-vale-wrap">
   <div id="vis_vale"></div>
 </div>
