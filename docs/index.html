@@ -140,7 +140,7 @@
           </div>
 
           <!-- Gráfico 2 integrado en tarjeta de alfombra roja -->
-          <div class="carpet-viz-card flourish-card">
+          <div class="carpet-viz-card">
             <div class="viz-header">
               <div>
                 <h3 class="viz-title">Distribución de nominaciones y producciones por década</h3>
@@ -188,7 +188,7 @@
       });
     })(vegaEmbed);
   </script>
-          </div>
+          
             <p class="carpet-viz-note">
     Pasa el cursor sobre cada segmento para ver el número de nominaciones, el total de la década y el porcentaje exacto.
   </p>
@@ -892,7 +892,204 @@
              <div class="vis-vale-wrap">
   <div id="vis_vale"></div>
 </div>
-<script type="text/javascript">
+<script>
+  (function(vegaEmbed) {
+    var el = document.getElementById('vis_vale');
+    if (!el) return;
+
+    var embedOpt = {"mode": "vega-lite", "actions": false};
+    var resizeTimer;
+
+    function showError(target, error) {
+      target.innerHTML = (
+        '<div style="color:#ff6b6b;font-family:monospace;padding:12px;">' +
+        '<p>JavaScript Error: ' + error.message + '</p>' +
+        '</div>'
+      );
+      throw error;
+    }
+
+    function buildSpec() {
+      var isMobile = window.innerWidth < 680;
+
+      return {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json",
+        "autosize": {"type": "pad", "contains": "padding"},
+        "width": isMobile ? 210 : 560,
+        "height": isMobile ? 250 : 300,
+        "padding": isMobile
+          ? {"top": 14, "right": 12, "bottom": 14, "left": 10}
+          : {"top": 22, "right": 24, "bottom": 18, "left": 20},
+        "config": {
+          "view": {"continuousWidth": 300, "continuousHeight": 300, "strokeWidth": 0},
+          "background": "#181818"
+        },
+        "title": {
+          "text": ["¿Qué premio internacional impulsa más nominados a los Oscar?"],
+          "anchor": "start",
+          "frame": "bounds",
+          "color": "#C69D22",
+          "font": "Georgia",
+          "fontSize": isMobile ? 16 : 21,
+          "lineHeight": isMobile ? 21 : 27,
+          "offset": 18,
+          "subtitle": [
+            "De los nominados a los festivales internacionales, ¿cuántos llegan a competir por la estatuilla de la Academia?"
+          ],
+          "subtitleColor": "#F8EFD8",
+          "subtitleFont": "monospace",
+          "subtitleFontSize": isMobile ? 10 : 12,
+          "subtitleLineHeight": isMobile ? 14 : 17,
+          "subtitlePadding": 8
+        },
+        "data": {"name": "data-festivales-oscar-2026"},
+        "datasets": {
+          "data-festivales-oscar-2026": [
+            {"Festival": "Cannes", "Circuito": "Festivales europeos", "Porcentaje": 22, "Etiqueta": "22%"},
+            {"Festival": "Venecia", "Circuito": "Festivales europeos", "Porcentaje": 21, "Etiqueta": "21%"},
+            {"Festival": "Berlín", "Circuito": "Festivales europeos", "Porcentaje": 17, "Etiqueta": "17%"},
+            {"Festival": "BAFTA", "Circuito": "Festivales anglosajones", "Porcentaje": 74, "Etiqueta": "74%"},
+            {"Festival": "Globos de oro", "Circuito": "Festivales anglosajones", "Porcentaje": 79, "Etiqueta": "79%"}
+          ]
+        },
+        "layer": [
+          {
+            "mark": {"type": "circle", "opacity": 1, "size": isMobile ? 200 : 340},
+            "encoding": {
+              "color": {
+                "field": "Circuito",
+                "type": "nominal",
+                "scale": {
+                  "domain": ["Festivales europeos", "Festivales anglosajones"],
+                  "range": ["#F8EFD8", "#C69D22"]
+                },
+                "legend": {
+                  "title": null,
+                  "orient": "bottom",
+                  "direction": isMobile ? "vertical" : "horizontal",
+                  "columns": isMobile ? 1 : 2,
+                  "symbolType": "circle",
+                  "symbolSize": 170,
+                  "symbolStrokeWidth": 0,
+                  "labelColor": "#F8EFD8",
+                  "labelFont": "monospace",
+                  "labelFontSize": isMobile ? 11 : 12,
+                  "labelLimit": 260,
+                  "columnPadding": 24,
+                  "rowPadding": 6,
+                  "offset": 18
+                }
+              },
+              "tooltip": [
+                {"field": "Festival", "type": "nominal", "title": "Festival"},
+                {"field": "Circuito", "type": "nominal", "title": "Circuito"},
+                {"field": "Etiqueta", "type": "nominal", "title": "Cantidad"}
+              ],
+              "x": {
+                "axis": {
+                  "domain": false,
+                  "format": "d",
+                  "grid": true,
+                  "gridColor": "#3A3A3A",
+                  "gridDash": [2, 2],
+                  "labelColor": "#CCCCCC",
+                  "labelExpr": "datum.value + '%'",
+                  "labelFont": "monospace",
+                  "labelPadding": 8,
+                  "ticks": false,
+                  "values": [0, 25, 50, 75, 100]
+                },
+                "field": "Porcentaje",
+                "scale": {"domain": [0, 100]},
+                "title": null,
+                "type": "quantitative"
+              },
+              "y": {
+                "axis": {
+                  "domain": false,
+                  "labelColor": "#F8EFD8",
+                  "labelFont": "Georgia",
+                  "labelFontSize": isMobile ? 12 : 14,
+                  "labelPadding": isMobile ? 8 : 14,
+                  "ticks": false
+                },
+                "field": "Festival",
+                "sort": ["Cannes", "Venecia", "Berlín", "BAFTA", "Globos de oro"],
+                "title": null,
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "color": "#F8EFD8",
+              "dx": isMobile ? 12 : 16,
+              "font": "monospace",
+              "fontSize": isMobile ? 9.5 : 11
+            },
+            "encoding": {
+              "text": {"field": "Etiqueta", "type": "nominal"},
+              "x": {"field": "Porcentaje", "type": "quantitative"},
+              "y": {
+                "field": "Festival",
+                "sort": ["Cannes", "Venecia", "Berlín", "BAFTA", "Globos de oro"],
+                "type": "nominal"
+              }
+            },
+            "transform": [{"filter": "(datum.Porcentaje <= 50)"}]
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "color": "#F8EFD8",
+              "dx": isMobile ? -12 : -16,
+              "font": "monospace",
+              "fontSize": isMobile ? 9.5 : 11
+            },
+            "encoding": {
+              "text": {"field": "Etiqueta", "type": "nominal"},
+              "x": {"field": "Porcentaje", "type": "quantitative"},
+              "y": {
+                "field": "Festival",
+                "sort": ["Cannes", "Venecia", "Berlín", "BAFTA", "Globos de oro"],
+                "type": "nominal"
+              }
+            },
+            "transform": [{"filter": "(datum.Porcentaje > 50)"}]
+          }
+        ]
+      };
+    }
+
+    function renderVis() {
+      vegaEmbed(el, buildSpec(), embedOpt).catch(function(error) {
+        showError(el, error);
+      });
+    }
+
+    renderVis();
+    window.addEventListener('resize', function() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(renderVis, 180);
+    });
+  })(vegaEmbed);
+</script>
+              <p>
+              La brecha también obliga a mirar qué tipo de actuaciones encuentran espacio en cada circuito. Cannes, Venecia y Berlín suelen reconocer películas que llegan desde distintas cinematografías y que no siempre están habladas en inglés. En sus premios conviven intérpretes de diferentes países y lenguas. Esa diversidad, sin embargo, no se refleja de la misma manera cuando las actuaciones llegan a la carrera por el Oscar.
+              </p>
+              <h3 class="editorial-essay-subheading">La frontera del idioma</h3>
+              <p>
+              Por Madres paralelas, Penélope Cruz consiguió una nominación al Oscar después de ser reconocida en el Festival de Venecia. Su interpretación en español llegó hasta Hollywood y se convirtió en uno de esos casos que demuestran que el idioma no es necesariamente una barrera infranqueable.
+              </p>
+              <h3 class="editorial-essay-subheading">Pero no todas las actuaciones tienen el mismo recorrido</h3>
+              <p>Las interpretaciones en inglés tienen una presencia mucho mayor entre las que consiguen una nominación al Oscar. En Cannes, Venecia y Berlín, entre un 38% y un 44% de las actuaciones premiadas en ese idioma llegó a la Academia. En las realizadas en otras lenguas, la proporción cae considerablemente. En esta última categoría también se incluyen las actuaciones bilingües.
+              </p>
+
+  <div id="vis_vale_2"></div>
+  <script type="text/javascript">
     const spec = {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json",
   "config": {
@@ -910,7 +1107,7 @@
         "values": [
           {
             "Certamen": "Globos de Oro",
-            "Idioma": "Actuaci\u00f3n en ingl\u00e9s",
+            "Idioma": "Actuación en inglés",
             "nominados": 243,
             "porcentaje": 79,
             "porcentaje_txt": "79%",
@@ -920,7 +1117,7 @@
           },
           {
             "Certamen": "Globos de Oro",
-            "Idioma": "Actuaci\u00f3n en otro idioma (incluye biling\u00fces)",
+            "Idioma": "Actuación en otro idioma (incluye bilingües)",
             "nominados": 12,
             "porcentaje": 75,
             "porcentaje_txt": "75%",
@@ -930,7 +1127,7 @@
           },
           {
             "Certamen": "BAFTA",
-            "Idioma": "Actuaci\u00f3n en ingl\u00e9s",
+            "Idioma": "Actuación en inglés",
             "nominados": 124,
             "porcentaje": 77,
             "porcentaje_txt": "77%",
@@ -940,7 +1137,7 @@
           },
           {
             "Certamen": "BAFTA",
-            "Idioma": "Actuaci\u00f3n en otro idioma (incluye biling\u00fces)",
+            "Idioma": "Actuación en otro idioma (incluye bilingües)",
             "nominados": 8,
             "porcentaje": 50,
             "porcentaje_txt": "50%",
@@ -950,7 +1147,7 @@
           },
           {
             "Certamen": "Cannes",
-            "Idioma": "Actuaci\u00f3n en ingl\u00e9s",
+            "Idioma": "Actuación en inglés",
             "nominados": 27,
             "porcentaje": 41,
             "porcentaje_txt": "41%",
@@ -960,7 +1157,7 @@
           },
           {
             "Certamen": "Cannes",
-            "Idioma": "Actuaci\u00f3n en otro idioma (incluye biling\u00fces)",
+            "Idioma": "Actuación en otro idioma (incluye bilingües)",
             "nominados": 10,
             "porcentaje": 10,
             "porcentaje_txt": "10%",
@@ -970,7 +1167,7 @@
           },
           {
             "Certamen": "Venecia",
-            "Idioma": "Actuaci\u00f3n en ingl\u00e9s",
+            "Idioma": "Actuación en inglés",
             "nominados": 26,
             "porcentaje": 44,
             "porcentaje_txt": "44%",
@@ -980,7 +1177,7 @@
           },
           {
             "Certamen": "Venecia",
-            "Idioma": "Actuaci\u00f3n en otro idioma (incluye biling\u00fces)",
+            "Idioma": "Actuación en otro idioma (incluye bilingües)",
             "nominados": 1,
             "porcentaje": 1,
             "porcentaje_txt": "1%",
@@ -989,8 +1186,8 @@
             "y_pos": 0.84
           },
           {
-            "Certamen": "Berl\u00edn",
-            "Idioma": "Actuaci\u00f3n en ingl\u00e9s",
+            "Certamen": "Berlín",
+            "Idioma": "Actuación en inglés",
             "nominados": 20,
             "porcentaje": 38,
             "porcentaje_txt": "38%",
@@ -999,8 +1196,8 @@
             "y_pos": 0.16
           },
           {
-            "Certamen": "Berl\u00edn",
-            "Idioma": "Actuaci\u00f3n en otro idioma (incluye biling\u00fces)",
+            "Certamen": "Berlín",
+            "Idioma": "Actuación en otro idioma (incluye bilingües)",
             "nominados": 3,
             "porcentaje": 4,
             "porcentaje_txt": "4%",
@@ -1026,8 +1223,8 @@
           },
           "scale": {
             "domain": [
-              "Actuaci\u00f3n en ingl\u00e9s",
-              "Actuaci\u00f3n en otro idioma (incluye biling\u00fces)"
+              "Actuación en inglés",
+              "Actuación en otro idioma (incluye bilingües)"
             ],
             "range": [
               "#C9A227",
@@ -1094,7 +1291,7 @@
         "values": [
           {
             "Certamen": "Globos de Oro",
-            "Idioma": "Actuaci\u00f3n en ingl\u00e9s",
+            "Idioma": "Actuación en inglés",
             "nominados": 243,
             "porcentaje": 79,
             "porcentaje_txt": "79%",
@@ -1104,7 +1301,7 @@
           },
           {
             "Certamen": "Globos de Oro",
-            "Idioma": "Actuaci\u00f3n en otro idioma (incluye biling\u00fces)",
+            "Idioma": "Actuación en otro idioma (incluye bilingües)",
             "nominados": 12,
             "porcentaje": 75,
             "porcentaje_txt": "75%",
@@ -1114,7 +1311,7 @@
           },
           {
             "Certamen": "BAFTA",
-            "Idioma": "Actuaci\u00f3n en ingl\u00e9s",
+            "Idioma": "Actuación en inglés",
             "nominados": 124,
             "porcentaje": 77,
             "porcentaje_txt": "77%",
@@ -1124,7 +1321,7 @@
           },
           {
             "Certamen": "BAFTA",
-            "Idioma": "Actuaci\u00f3n en otro idioma (incluye biling\u00fces)",
+            "Idioma": "Actuación en otro idioma (incluye bilingües)",
             "nominados": 8,
             "porcentaje": 50,
             "porcentaje_txt": "50%",
@@ -1134,7 +1331,7 @@
           },
           {
             "Certamen": "Cannes",
-            "Idioma": "Actuaci\u00f3n en ingl\u00e9s",
+            "Idioma": "Actuación en inglés",
             "nominados": 27,
             "porcentaje": 41,
             "porcentaje_txt": "41%",
@@ -1144,7 +1341,7 @@
           },
           {
             "Certamen": "Cannes",
-            "Idioma": "Actuaci\u00f3n en otro idioma (incluye biling\u00fces)",
+            "Idioma": "Actuación en otro idioma (incluye bilingües)",
             "nominados": 10,
             "porcentaje": 10,
             "porcentaje_txt": "10%",
@@ -1154,7 +1351,7 @@
           },
           {
             "Certamen": "Venecia",
-            "Idioma": "Actuaci\u00f3n en ingl\u00e9s",
+            "Idioma": "Actuación en inglés",
             "nominados": 26,
             "porcentaje": 44,
             "porcentaje_txt": "44%",
@@ -1164,7 +1361,7 @@
           },
           {
             "Certamen": "Venecia",
-            "Idioma": "Actuaci\u00f3n en otro idioma (incluye biling\u00fces)",
+            "Idioma": "Actuación en otro idioma (incluye bilingües)",
             "nominados": 1,
             "porcentaje": 1,
             "porcentaje_txt": "1%",
@@ -1173,8 +1370,8 @@
             "y_pos": 0.84
           },
           {
-            "Certamen": "Berl\u00edn",
-            "Idioma": "Actuaci\u00f3n en ingl\u00e9s",
+            "Certamen": "Berlín",
+            "Idioma": "Actuación en inglés",
             "nominados": 20,
             "porcentaje": 38,
             "porcentaje_txt": "38%",
@@ -1183,8 +1380,8 @@
             "y_pos": 0.16
           },
           {
-            "Certamen": "Berl\u00edn",
-            "Idioma": "Actuaci\u00f3n en otro idioma (incluye biling\u00fces)",
+            "Certamen": "Berlín",
+            "Idioma": "Actuaciónn en otro idioma (incluye bilingües)",
             "nominados": 3,
             "porcentaje": 4,
             "porcentaje_txt": "4%",
@@ -1200,8 +1397,8 @@
           "legend": null,
           "scale": {
             "domain": [
-              "Actuaci\u00f3n en ingl\u00e9s",
-              "Actuaci\u00f3n en otro idioma (incluye biling\u00fces)"
+              "Actuación en inglés",
+              "Actuación en otro idioma (incluye bilingües)"
             ],
             "range": [
               "#C9A227",
@@ -1288,7 +1485,7 @@
             "y_centro": 1
           },
           {
-            "Certamen": "Berl\u00edn",
+            "Certamen": "Berlín",
             "x_cero": 0,
             "y_centro": 0
           }
@@ -1344,11 +1541,11 @@
     "font": "Georgia",
     "fontSize": 21,
     "offset": 22,
-    "subtitle": "Porcentaje de ganadores que consiguieron nominaci\u00f3n al Oscar seg\u00fan el idioma en que actuaron",
+    "subtitle": "Porcentaje de ganadores que consiguieron nominación al Oscar según el idioma en que actuaron",
     "subtitleColor": "#CCCCCC",
     "subtitleFontSize": 12,
     "subtitlePadding": 10,
-    "text": "\u00bfInfluye el idioma para llegar al Oscar?"
+    "text": "¿Influye el idioma para llegar al Oscar?"
   },
   "width": 540
 };
