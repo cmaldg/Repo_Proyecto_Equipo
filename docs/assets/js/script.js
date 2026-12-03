@@ -21,7 +21,7 @@
       {
         name: 'Timothée Chalamet',
         film: 'Marty Supreme',
-        nationality: 'Estadounidense / Francés',
+        nationality: 'Estadounidense',
         winner: false,
       },
       {
@@ -245,7 +245,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. CARRUSEL DE HISTORIAS (LOS CAMINOS A LOS OSCAR — TEXTOS DESDE HTML)
+     9. CARRUSEL DE HISTORIAS (LOS CAMINOS A LOS OSCAR — CON PERSONAJE CENTRAL)
      ------------------------------------------------------------------------ */
   function initCarousel() {
     const track = document.getElementById('actors-carousel-track');
@@ -259,7 +259,31 @@
     const total = cards.length;
     if (!total) return;
 
-    let index = 0;
+    let index = cards.findIndex((c) => c.classList.contains('is-focal'));
+    if (index < 0) index = 0;
+
+    // Respaldo automático de rutas para assets/img/carrusel/
+    cards.forEach((card) => {
+      const img = card.querySelector('.story-card-character-img');
+      if (!img) return;
+      const actorFile = img.getAttribute('data-actor');
+      if (!actorFile) return;
+
+      const candidates = [
+        'assets/img/carrusel/' + actorFile + '.png',
+        './public/assets/img/carrusel/' + actorFile + '.png',
+        'assets/img/carrusel/' + actorFile + '.webp',
+        'assets/img/carrusel/' + actorFile + '.gif',
+      ];
+      let attempt = 0;
+
+      img.addEventListener('error', function () {
+        attempt += 1;
+        if (attempt < candidates.length) {
+          img.src = candidates[attempt];
+        }
+      });
+    });
 
     function renderDots() {
       if (!dotsWrap) return;
@@ -269,16 +293,22 @@
         dot.type = 'button';
         dot.className = 'carousel-dot' + (i === index ? ' is-active' : '');
         dot.setAttribute('aria-label', 'Ir al caso ' + (i + 1) + ' de ' + total);
-        dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+        dot.setAttribute('aria-pressed', i === index ? 'true' : 'false');
         dot.addEventListener('click', function () {
-          index = i;
-          render();
+          if (i !== index) {
+            index = i;
+            render(true);
+          }
         });
         dotsWrap.appendChild(dot);
       }
     }
 
-    function render() {
+    let frameToken = 0;
+
+    function render(animateEntry) {
+      frameToken += 1;
+      const currentToken = frameToken;
       const prevIdx = (index - 1 + total) % total;
       const nextIdx = (index + 1) % total;
 
@@ -287,9 +317,12 @@
         const isPrev = total > 1 && i === prevIdx;
         const isNext = total > 2 && i === nextIdx;
         const isVisible = isFocal || isPrev || isNext;
+        const charBox = card.querySelector('.story-card-character');
 
-        card.classList.toggle('is-focal', isFocal);
+        card.classList.remove('is-focal');
+        card.removeAttribute('aria-current');
         card.classList.toggle('is-carousel-hidden', !isVisible);
+        if (charBox) charBox.setAttribute('aria-hidden', 'true');
 
         if (isPrev) {
           card.style.order = '1';
@@ -302,6 +335,24 @@
         }
       });
 
+      const applyFocal = function () {
+        if (currentToken !== frameToken) return;
+        const activeCard = cards[index];
+        if (!activeCard) return;
+        activeCard.classList.add('is-focal');
+        activeCard.setAttribute('aria-current', 'true');
+        const activeChar = activeCard.querySelector('.story-card-character');
+        if (activeChar) activeChar.setAttribute('aria-hidden', 'false');
+      };
+
+      if (animateEntry) {
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(applyFocal);
+        });
+      } else {
+        applyFocal();
+      }
+
       if (counter) {
         counter.textContent = index + 1 + ' / ' + total;
       }
@@ -313,24 +364,24 @@
       card.addEventListener('click', function () {
         if (i !== index) {
           index = i;
-          render();
+          render(true);
         }
       });
     });
 
     prevBtn.addEventListener('click', function () {
       index = (index - 1 + total) % total;
-      render();
+      render(true);
     });
 
     nextBtn.addEventListener('click', function () {
       index = (index + 1) % total;
-      render();
+      render(true);
     });
 
-    render();
+    render(false);
   }
-
+  
   /* ------------------------------------------------------------------------
      10. VISUALIZACIÓN 3: FESTIVALES INTERNACIONALES
      ------------------------------------------------------------------------ */
