@@ -547,7 +547,276 @@
               Durante los primeros años de los Oscar, casi de forma segura, si una película competía, era estadounidense. Esto principalmente debido a que es el país que dio origen a estos premios, en una forma en que el mismo círculo de Hollywood tenía para reconocerse y felicitarse entre ellos. Con el tiempo, el mercado del cine comenzó a expandir sus fronteras y producir sus películas a lo largo del mundo.
             </p>
 
-            <h3 class="editorial-essay-subheading">En la década de 1960, hubo un evidente quiebre</h3>
+            <div class="break-1960-scroll-track" id="quiebre-1960">
+  <div class="break-1960-stage" id="quiebre-1960-stage">
+    <div class="break-1960-scene">
+      <div class="clapper-title-slot">
+        <h3 class="editorial-essay-subheading break-1960-heading">
+          En la década de 1960, hubo un evidente quiebre
+        </h3>
+      </div>
+
+      <div class="break-1960-clapper-wrap" aria-hidden="true">
+        <div class="clapper-half clapper-half--left">
+          <img
+            src="assets/aistudio/Dise_o_sin_t_tulo__1__3a9eea1b.png"
+            onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./public/assets/aistudio/Dise_o_sin_t_tulo__1__3a9eea1b.png';}"
+            alt=""
+            class="clapper-img"
+          />
+        </div>
+        <div class="clapper-half clapper-half--right">
+          <img
+            src="assets/aistudio/Dise_o_sin_t_tulo__1__3a9eea1b.png"
+            onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./public/assets/aistudio/Dise_o_sin_t_tulo__1__3a9eea1b.png';}"
+            alt=""
+            class="clapper-img"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .break-1960-scroll-track {
+    --clapper-w: 320px;
+    --clapper-shift: 175px;
+    --clapper-init-gap: 10px;
+    --clapper-travel: 160px;
+    position: relative;
+    margin: 8px 0 14px;
+    height: calc(var(--clapper-w) * 238 / 225 + 16px + var(--clapper-travel));
+  }
+
+  .break-1960-stage {
+    --break-progress: 0;
+    position: sticky;
+    top: clamp(92px, 24vh, 210px);
+    padding: 8px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: clip;
+  }
+
+  .break-1960-scene {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .break-1960-clapper-wrap {
+    position: relative;
+    z-index: 4;
+    width: var(--clapper-w);
+    aspect-ratio: 225 / 238;
+    flex-shrink: 0;
+    pointer-events: none;
+  }
+
+  .clapper-half {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+
+  .clapper-half--left {
+    clip-path: polygon(
+      0% 0%,
+      53% 0%,
+      48% 11%,
+      55% 19%,
+      45% 28%,
+      52% 37%,
+      41% 47%,
+      54% 55%,
+      44% 64%,
+      53% 73%,
+      41% 83%,
+      51% 92%,
+      47% 100%,
+      0% 100%
+    );
+    transform: translate3d(
+        calc((var(--clapper-init-gap) + var(--break-progress, 0) * (var(--clapper-shift) - var(--clapper-init-gap))) * -1),
+        calc(-5px * (1 - var(--break-progress, 0))),
+        0
+      )
+      rotate(calc(-2.8deg * (1 - var(--break-progress, 0))));
+  }
+
+  .clapper-half--right {
+    clip-path: polygon(
+      55% 0%,
+      100% 0%,
+      100% 100%,
+      49% 100%,
+      53% 92%,
+      43% 83%,
+      55% 73%,
+      46% 64%,
+      55% 55%,
+      44% 47%,
+      54% 37%,
+      47% 28%,
+      56% 19%,
+      50% 11%
+    );
+    transform: translate3d(
+        calc(var(--clapper-init-gap) + var(--break-progress, 0) * (var(--clapper-shift) - var(--clapper-init-gap))),
+        calc(6px * (1 - var(--break-progress, 0))),
+        0
+      )
+      rotate(calc(3.2deg * (1 - var(--break-progress, 0))));
+  }
+
+  .clapper-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .clapper-title-slot {
+    position: absolute;
+    top: 44%;
+    bottom: 8%;
+    left: 50%;
+    width: min(280px, calc(var(--clapper-shift) * 2 - 52px));
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+  }
+
+  .editorial-essay-subheading.break-1960-heading {
+    margin: 0;
+    padding: 0;
+    border-left: none;
+    text-align: center;
+    color: #c69d22;
+    font-size: clamp(1.06rem, 2.1vw, 1.5rem);
+    line-height: 1.24;
+    text-wrap: balance;
+    opacity: clamp(0, calc((var(--break-progress, 0) - 0.1) / 0.5), 1);
+    transform: scale(calc(0.86 + clamp(0, var(--break-progress, 0), 1) * 0.14));
+  }
+
+  @media (max-width: 960px) {
+    .break-1960-stage {
+      top: clamp(106px, 24vh, 180px);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .break-1960-scroll-track {
+      --clapper-w: 220px;
+      --clapper-shift: 120px;
+      --clapper-init-gap: 7px;
+      --clapper-travel: 140px;
+    }
+
+    .clapper-title-slot {
+      top: 40%;
+      bottom: 6%;
+      width: calc(var(--clapper-shift) * 2 - 36px);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .break-1960-scroll-track {
+      --clapper-w: 140px;
+      --clapper-shift: 84px;
+      --clapper-init-gap: 5px;
+      --clapper-travel: 120px;
+    }
+
+    .clapper-title-slot {
+      top: 34%;
+      bottom: 4%;
+      width: calc(var(--clapper-shift) * 2 - 26px);
+      padding: 0 2px;
+    }
+
+    .editorial-essay-subheading.break-1960-heading {
+      font-size: 0.86rem;
+      line-height: 1.2;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .break-1960-scroll-track {
+      height: auto;
+      margin: 14px 0 18px;
+    }
+
+    .break-1960-stage {
+      position: relative;
+      top: 0;
+      padding: 8px 0;
+    }
+
+    .clapper-half--left {
+      transform: translate3d(calc(var(--clapper-shift) * -1), 0, 0) !important;
+    }
+
+    .clapper-half--right {
+      transform: translate3d(var(--clapper-shift), 0, 0) !important;
+    }
+
+    .editorial-essay-subheading.break-1960-heading {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var track = document.getElementById('quiebre-1960');
+    var stage = document.getElementById('quiebre-1960-stage');
+    if (!track || !stage) return;
+
+    var prefersReduced =
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      stage.style.setProperty('--break-progress', '1');
+      return;
+    }
+
+    var rafId = null;
+
+    function updateBreakProgress() {
+      rafId = null;
+      var rect = track.getBoundingClientRect();
+      var stickyTop = parseFloat(window.getComputedStyle(stage).top) || 0;
+      var scrollable = Math.max(1, track.offsetHeight - stage.offsetHeight);
+      var traveled = Math.max(0, stickyTop - rect.top);
+      var rawProgress = Math.min(1, traveled / scrollable);
+      var progress = Math.min(1, rawProgress / 0.85);
+      stage.style.setProperty('--break-progress', progress.toFixed(4));
+    }
+
+    function onScroll() {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateBreakProgress);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('load', updateBreakProgress);
+    updateBreakProgress();
+  })();
+</script>
+
             <p>
               Gracias al auge de películas británicas, principalmente con temáticas que buscaban retratar la vida cotidiana de ese país, muchas producciones realizadas en conjunto con Reino Unido, donde también se importó una gran cantidad de talento del mismo origen.
             </p>
