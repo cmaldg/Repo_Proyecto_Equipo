@@ -624,20 +624,16 @@
     }
 
     function buildSpec() {
-      var parentWidth = el.parentElement ? el.parentElement.clientWidth : window.innerWidth;
-      var isMobile = window.innerWidth < 680 || (parentWidth > 0 && parentWidth < 580);
-      var chartWidth = isMobile
-        ? Math.max(260, (parentWidth || window.innerWidth) - 16)
-        : Math.min(720, Math.max(540, parentWidth || 720));
+      var isMobile = window.innerWidth < 680;
 
       return {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json",
-        "autosize": {"type": "fit", "contains": "padding"},
-        "width": chartWidth,
-        "height": isMobile ? 270 : 320,
+        "autosize": {"type": "pad", "contains": "padding"},
+        "width": isMobile ? 210 : 560,
+        "height": isMobile ? 250 : 300,
         "padding": isMobile
-          ? {"top": 12, "right": 10, "bottom": 12, "left": 10}
-          : {"top": 18, "right": 18, "bottom": 16, "left": 18},
+          ? {"top": 14, "right": 12, "bottom": 14, "left": 10}
+          : {"top": 22, "right": 24, "bottom": 18, "left": 20},
         "config": {
           "view": {"continuousWidth": 300, "continuousHeight": 300, "strokeWidth": 0},
           "background": "#222222"
@@ -650,8 +646,8 @@
           "frame": "bounds",
           "color": "#C69D22",
           "font": "Georgia",
-          "fontSize": isMobile ? 17 : 22,
-          "lineHeight": isMobile ? 22 : 28,
+          "fontSize": isMobile ? 16 : 21,
+          "lineHeight": isMobile ? 21 : 27,
           "offset": 18,
           "subtitle": isMobile
             ? [
@@ -665,8 +661,8 @@
               ],
           "subtitleColor": "#F8EFD8",
           "subtitleFont": "monospace",
-          "subtitleFontSize": isMobile ? 10.5 : 12,
-          "subtitleLineHeight": isMobile ? 15 : 17,
+          "subtitleFontSize": isMobile ? 10 : 12,
+          "subtitleLineHeight": isMobile ? 14 : 17,
           "subtitlePadding": 8
         },
         "data": {"name": "data-festivales-oscar-2026"},
@@ -681,7 +677,7 @@
         },
         "layer": [
           {
-            "mark": {"type": "circle", "opacity": 1, "size": isMobile ? 220 : 350},
+            "mark": {"type": "circle", "opacity": 1, "size": isMobile ? 200 : 340},
             "encoding": {
               "color": {
                 "field": "Circuito",
@@ -692,11 +688,11 @@
                 },
                 "legend": {
                   "title": null,
-                  "orient": "top",
+                  "orient": "bottom",
                   "direction": isMobile ? "vertical" : "horizontal",
                   "columns": isMobile ? 1 : 2,
                   "symbolType": "circle",
-                  "symbolSize": 180,
+                  "symbolSize": 170,
                   "symbolStrokeWidth": 0,
                   "labelColor": "#F8EFD8",
                   "labelFont": "monospace",
@@ -704,7 +700,7 @@
                   "labelLimit": 260,
                   "columnPadding": 24,
                   "rowPadding": 6,
-                  "offset": 14
+                  "offset": 18
                 }
               },
               "tooltip": [
@@ -737,7 +733,7 @@
                   "labelColor": "#F8EFD8",
                   "labelFont": "Georgia",
                   "labelFontSize": isMobile ? 12 : 14,
-                  "labelPadding": isMobile ? 10 : 15,
+                  "labelPadding": isMobile ? 8 : 14,
                   "ticks": false
                 },
                 "field": "Festival",
@@ -754,7 +750,7 @@
               "color": "#F8EFD8",
               "dx": isMobile ? 12 : 16,
               "font": "monospace",
-              "fontSize": isMobile ? 10 : 11
+              "fontSize": isMobile ? 9.5 : 11
             },
             "encoding": {
               "text": {"field": "Etiqueta", "type": "nominal"},
@@ -774,7 +770,7 @@
               "color": "#F8EFD8",
               "dx": isMobile ? -12 : -16,
               "font": "monospace",
-              "fontSize": isMobile ? 10 : 11
+              "fontSize": isMobile ? 9.5 : 11
             },
             "encoding": {
               "text": {"field": "Etiqueta", "type": "nominal"},
@@ -815,9 +811,8 @@
               <p>Las interpretaciones en inglés tienen una presencia mucho mayor entre las que consiguen una nominación al Oscar. En Cannes, Venecia y Berlín, entre un 38% y un 44% de las actuaciones premiadas en ese idioma llegó a la Academia. En las realizadas en otras lenguas, la proporción cae considerablemente. En esta última categoría también se incluyen las actuaciones bilingües.
               </p>
   </div>
+  </div>
             
-           
-
           <!-- CONCLUSIÓN FINAL -->
           <div class="conclusion-box">
             <h3 class="gold-subtitle">¿Apertura real o importación de talento?</h3>
