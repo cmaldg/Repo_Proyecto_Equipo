@@ -1684,7 +1684,7 @@ button {
 
 #vis_vale canvas,
 #vis_vale svg {
-  border-radius: 14px;
+  border-radius: 18px;
   display: block;
   max-width: 100%;
 }
