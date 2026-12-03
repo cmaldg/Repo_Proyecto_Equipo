@@ -1065,6 +1065,470 @@
               </p>
   </div>
   </div>
+
+  <div id="vis_vale_2"></div>
+  <script type="text/javascript">
+    const spec = {
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json",
+  "config": {
+    "background": "#141414",
+    "view": {
+      "continuousHeight": 300,
+      "continuousWidth": 300,
+      "stroke": null
+    }
+  },
+  "height": 380,
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "Certamen": "Globos de Oro",
+            "Idioma": "Actuación en inglés",
+            "nominados": 243,
+            "porcentaje": 79,
+            "porcentaje_txt": "79%",
+            "tooltip_texto": "243 de 306 ganadores",
+            "total": 306,
+            "y_pos": 4.16
+          },
+          {
+            "Certamen": "Globos de Oro",
+            "Idioma": "Actuación en otro idioma (incluye bilingües)",
+            "nominados": 12,
+            "porcentaje": 75,
+            "porcentaje_txt": "75%",
+            "tooltip_texto": "12 de 16 ganadores",
+            "total": 16,
+            "y_pos": 3.84
+          },
+          {
+            "Certamen": "BAFTA",
+            "Idioma": "Actuación en inglés",
+            "nominados": 124,
+            "porcentaje": 77,
+            "porcentaje_txt": "77%",
+            "tooltip_texto": "124 de 162 ganadores",
+            "total": 162,
+            "y_pos": 3.16
+          },
+          {
+            "Certamen": "BAFTA",
+            "Idioma": "Actuación en otro idioma (incluye bilingües)",
+            "nominados": 8,
+            "porcentaje": 50,
+            "porcentaje_txt": "50%",
+            "tooltip_texto": "8 de 16 ganadores",
+            "total": 16,
+            "y_pos": 2.84
+          },
+          {
+            "Certamen": "Cannes",
+            "Idioma": "Actuación en inglés",
+            "nominados": 27,
+            "porcentaje": 41,
+            "porcentaje_txt": "41%",
+            "tooltip_texto": "27 de 66 ganadores",
+            "total": 66,
+            "y_pos": 2.16
+          },
+          {
+            "Certamen": "Cannes",
+            "Idioma": "Actuación en otro idioma (incluye bilingües)",
+            "nominados": 10,
+            "porcentaje": 10,
+            "porcentaje_txt": "10%",
+            "tooltip_texto": "10 de 103 ganadores",
+            "total": 103,
+            "y_pos": 1.84
+          },
+          {
+            "Certamen": "Venecia",
+            "Idioma": "Actuación en inglés",
+            "nominados": 26,
+            "porcentaje": 44,
+            "porcentaje_txt": "44%",
+            "tooltip_texto": "26 de 59 ganadores",
+            "total": 59,
+            "y_pos": 1.16
+          },
+          {
+            "Certamen": "Venecia",
+            "Idioma": "Actuación en otro idioma (incluye bilingües)",
+            "nominados": 1,
+            "porcentaje": 1,
+            "porcentaje_txt": "1%",
+            "tooltip_texto": "1 de 67 ganadores",
+            "total": 67,
+            "y_pos": 0.84
+          },
+          {
+            "Certamen": "Berlín",
+            "Idioma": "Actuación en inglés",
+            "nominados": 20,
+            "porcentaje": 38,
+            "porcentaje_txt": "38%",
+            "tooltip_texto": "20 de 52 ganadores",
+            "total": 52,
+            "y_pos": 0.16
+          },
+          {
+            "Certamen": "Berlín",
+            "Idioma": "Actuación en otro idioma (incluye bilingües)",
+            "nominados": 3,
+            "porcentaje": 4,
+            "porcentaje_txt": "4%",
+            "tooltip_texto": "3 de 80 ganadores",
+            "total": 80,
+            "y_pos": -0.16
+          }
+        ]
+      },
+      "encoding": {
+        "color": {
+          "field": "Idioma",
+          "legend": {
+            "columnPadding": 24,
+            "direction": "horizontal",
+            "labelColor": "#EFE9DC",
+            "labelFontSize": 12,
+            "labelLimit": 400,
+            "offset": 18,
+            "orient": "top",
+            "symbolSize": 140,
+            "title": null
+          },
+          "scale": {
+            "domain": [
+              "Actuación en inglés",
+              "Actuación en otro idioma (incluye bilingües)"
+            ],
+            "range": [
+              "#C9A227",
+              "#EFE9DC"
+            ]
+          },
+          "type": "nominal"
+        },
+        "tooltip": {
+          "field": "tooltip_texto",
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "domainColor": "#444444",
+            "format": "d",
+            "gridColor": "#2C2C2C",
+            "gridDash": [
+              2,
+              2
+            ],
+            "labelColor": "#888888",
+            "labelExpr": "datum.value + '%'",
+            "labelFontSize": 11,
+            "tickColor": "#444444",
+            "title": null,
+            "values": [
+              0,
+              25,
+              50,
+              75
+            ]
+          },
+          "field": "porcentaje",
+          "scale": {
+            "domain": [
+              0,
+              90
+            ]
+          },
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": null,
+          "field": "y_pos",
+          "scale": {
+            "domain": [
+              -0.5,
+              4.5
+            ]
+          },
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "cornerRadiusEnd": 3,
+        "orient": "horizontal",
+        "size": 21,
+        "type": "bar"
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "Certamen": "Globos de Oro",
+            "Idioma": "Actuación en inglés",
+            "nominados": 243,
+            "porcentaje": 79,
+            "porcentaje_txt": "79%",
+            "tooltip_texto": "243 de 306 ganadores",
+            "total": 306,
+            "y_pos": 4.16
+          },
+          {
+            "Certamen": "Globos de Oro",
+            "Idioma": "Actuación en otro idioma (incluye bilingües)",
+            "nominados": 12,
+            "porcentaje": 75,
+            "porcentaje_txt": "75%",
+            "tooltip_texto": "12 de 16 ganadores",
+            "total": 16,
+            "y_pos": 3.84
+          },
+          {
+            "Certamen": "BAFTA",
+            "Idioma": "Actuación en inglés",
+            "nominados": 124,
+            "porcentaje": 77,
+            "porcentaje_txt": "77%",
+            "tooltip_texto": "124 de 162 ganadores",
+            "total": 162,
+            "y_pos": 3.16
+          },
+          {
+            "Certamen": "BAFTA",
+            "Idioma": "Actuación en otro idioma (incluye bilingües)",
+            "nominados": 8,
+            "porcentaje": 50,
+            "porcentaje_txt": "50%",
+            "tooltip_texto": "8 de 16 ganadores",
+            "total": 16,
+            "y_pos": 2.84
+          },
+          {
+            "Certamen": "Cannes",
+            "Idioma": "Actuación en inglés",
+            "nominados": 27,
+            "porcentaje": 41,
+            "porcentaje_txt": "41%",
+            "tooltip_texto": "27 de 66 ganadores",
+            "total": 66,
+            "y_pos": 2.16
+          },
+          {
+            "Certamen": "Cannes",
+            "Idioma": "Actuación en otro idioma (incluye bilingües)",
+            "nominados": 10,
+            "porcentaje": 10,
+            "porcentaje_txt": "10%",
+            "tooltip_texto": "10 de 103 ganadores",
+            "total": 103,
+            "y_pos": 1.84
+          },
+          {
+            "Certamen": "Venecia",
+            "Idioma": "Actuación en inglés",
+            "nominados": 26,
+            "porcentaje": 44,
+            "porcentaje_txt": "44%",
+            "tooltip_texto": "26 de 59 ganadores",
+            "total": 59,
+            "y_pos": 1.16
+          },
+          {
+            "Certamen": "Venecia",
+            "Idioma": "Actuación en otro idioma (incluye bilingües)",
+            "nominados": 1,
+            "porcentaje": 1,
+            "porcentaje_txt": "1%",
+            "tooltip_texto": "1 de 67 ganadores",
+            "total": 67,
+            "y_pos": 0.84
+          },
+          {
+            "Certamen": "Berlín",
+            "Idioma": "Actuación en inglés",
+            "nominados": 20,
+            "porcentaje": 38,
+            "porcentaje_txt": "38%",
+            "tooltip_texto": "20 de 52 ganadores",
+            "total": 52,
+            "y_pos": 0.16
+          },
+          {
+            "Certamen": "Berlín",
+            "Idioma": "Actuaciónn en otro idioma (incluye bilingües)",
+            "nominados": 3,
+            "porcentaje": 4,
+            "porcentaje_txt": "4%",
+            "tooltip_texto": "3 de 80 ganadores",
+            "total": 80,
+            "y_pos": -0.16
+          }
+        ]
+      },
+      "encoding": {
+        "color": {
+          "field": "Idioma",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "Actuación en inglés",
+              "Actuación en otro idioma (incluye bilingües)"
+            ],
+            "range": [
+              "#C9A227",
+              "#EFE9DC"
+            ]
+          },
+          "type": "nominal"
+        },
+        "text": {
+          "field": "porcentaje_txt",
+          "type": "nominal"
+        },
+        "x": {
+          "axis": {
+            "domainColor": "#444444",
+            "format": "d",
+            "gridColor": "#2C2C2C",
+            "gridDash": [
+              2,
+              2
+            ],
+            "labelColor": "#888888",
+            "labelExpr": "datum.value + '%'",
+            "labelFontSize": 11,
+            "tickColor": "#444444",
+            "title": null,
+            "values": [
+              0,
+              25,
+              50,
+              75
+            ]
+          },
+          "field": "porcentaje",
+          "scale": {
+            "domain": [
+              0,
+              90
+            ]
+          },
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": null,
+          "field": "y_pos",
+          "scale": {
+            "domain": [
+              -0.5,
+              4.5
+            ]
+          },
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "align": "left",
+        "dx": 8,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "type": "text"
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "Certamen": "Globos de Oro",
+            "x_cero": 0,
+            "y_centro": 4
+          },
+          {
+            "Certamen": "BAFTA",
+            "x_cero": 0,
+            "y_centro": 3
+          },
+          {
+            "Certamen": "Cannes",
+            "x_cero": 0,
+            "y_centro": 2
+          },
+          {
+            "Certamen": "Venecia",
+            "x_cero": 0,
+            "y_centro": 1
+          },
+          {
+            "Certamen": "Berlín",
+            "x_cero": 0,
+            "y_centro": 0
+          }
+        ]
+      },
+      "encoding": {
+        "text": {
+          "field": "Certamen",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "x_cero",
+          "scale": {
+            "domain": [
+              0,
+              90
+            ]
+          },
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "y_centro",
+          "scale": {
+            "domain": [
+              -0.5,
+              4.5
+            ]
+          },
+          "type": "quantitative"
+        }
+      },
+      "mark": {
+        "align": "right",
+        "baseline": "middle",
+        "color": "#EFE9DC",
+        "dx": -14,
+        "font": "Georgia",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "type": "text"
+      }
+    }
+  ],
+  "padding": {
+    "bottom": 20,
+    "left": 135,
+    "right": 30,
+    "top": 24
+  },
+  "title": {
+    "anchor": "start",
+    "color": "#C9A227",
+    "font": "Georgia",
+    "fontSize": 21,
+    "offset": 22,
+    "subtitle": "Porcentaje de ganadores que consiguieron nominación al Oscar según el idioma en que actuaron",
+    "subtitleColor": "#CCCCCC",
+    "subtitleFontSize": 12,
+    "subtitlePadding": 10,
+    "text": "¿Influye el idioma para llegar al Oscar?"
+  },
+  "width": 540
+};
+    vegaEmbed('#vis_vale_2', spec, { actions: false });
+  </script>
             
           <!-- CONCLUSIÓN FINAL -->
           <div class="conclusion-box">
