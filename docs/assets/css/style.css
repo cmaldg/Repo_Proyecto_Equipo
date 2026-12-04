@@ -20,7 +20,8 @@
   --cream: #f8efd8;
   --cream-muted: rgba(248, 239, 216, 0.78);
   --font-display: 'Yeseva One', Georgia, serif;
-  --font-body: 'Bodoni FLF', 'Bodoni Moda', Georgia, serif;
+  --font-body: --font-display: 'Yeseva One', Georgia, serif;
+  --font-body: 'Source Serif 4', Georgia, serif;
   --font-sans: 'Ubuntu', system-ui, -apple-system, sans-serif;
   --radius-btn: 999px;
   --radius-card: 10px;
@@ -38,9 +39,10 @@ html {
   color: var(--cream);
 }
 
-body {
+bodybody {
   margin: 0;
   font-family: var(--font-body);
+  font-optical-sizing: auto;
   font-size: 17px;
   line-height: 1.68;
   color: var(--cream);
