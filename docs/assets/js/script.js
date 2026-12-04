@@ -142,7 +142,6 @@
 
     if (prefersReducedMotion) {
       stage.style.setProperty('--curtain-progress', '1');
-      stage.style.setProperty('--walk-progress', '1');
       if (header) header.classList.add('is-visible');
       return;
     }
@@ -155,32 +154,11 @@
       const scrollable = Math.max(1, track.offsetHeight - stage.offsetHeight);
       const traveled = Math.max(0, -rect.top);
       const rawProgress = Math.min(1, traveled / scrollable);
-
-      // Fase 1 (0 -> 0.34): se abre el telón
-      const curtainProgress = rawProgress <= 0.02
+      const progress = rawProgress <= 0.02
         ? 0
-        : Math.min(1, (rawProgress - 0.02) / 0.32);
+        : Math.min(1, (rawProgress - 0.02) / 0.80);
 
-      // Fase 2 (0.30 -> 0.88): Michael y Jessie caminan lentamente del centro hacia los costados
-      const walkProgress = rawProgress <= 0.30
-        ? 0
-        : Math.min(1, (rawProgress - 0.30) / 0.58);
-
-      const stepWave = Math.sin(walkProgress * Math.PI * 5);
-      const envelope = walkProgress > 0 && walkProgress < 1 ? Math.sin(walkProgress * Math.PI) : 0;
-      const activeAmp = walkProgress > 0 && walkProgress < 1 ? 0.45 + 0.55 * envelope : 0;
-
-      const bobL = (-Math.abs(stepWave) * 10 * activeAmp).toFixed(2);
-      const rotL = (stepWave * 3.2 * activeAmp).toFixed(2);
-      const bobR = (-Math.abs(Math.cos(walkProgress * Math.PI * 5)) * 10 * activeAmp).toFixed(2);
-      const rotR = (-stepWave * 3.2 * activeAmp).toFixed(2);
-
-      stage.style.setProperty('--curtain-progress', curtainProgress.toFixed(4));
-      stage.style.setProperty('--walk-progress', walkProgress.toFixed(4));
-      stage.style.setProperty('--walk-step-bob-l', bobL + 'px');
-      stage.style.setProperty('--walk-step-rot-l', rotL + 'deg');
-      stage.style.setProperty('--walk-step-bob-r', bobR + 'px');
-      stage.style.setProperty('--walk-step-rot-r', rotR + 'deg');
+      stage.style.setProperty('--curtain-progress', progress.toFixed(4));
 
       if (header) {
         const shouldShow = traveled > 12 || rect.bottom <= window.innerHeight;
@@ -691,15 +669,15 @@ function initCarpetWalk() {
       const traveled = Math.max(0, stickyTop - rect.top);
       const progress = Math.min(1, traveled / scrollable);
 
-      const walkPhase = Math.min(1, progress / 0.8);
+      const walkPhase = Math.min(1, progress / 0.85);
       const stepWave = Math.sin(walkPhase * Math.PI * 5);
       const envelope = walkPhase > 0 && walkPhase < 1 ? Math.sin(walkPhase * Math.PI) : 0;
       const activeAmp = walkPhase > 0 && walkPhase < 1 ? 0.45 + 0.55 * envelope : 0;
 
-      const bobL = (-Math.abs(stepWave) * 11 * activeAmp).toFixed(2);
-      const rotL = (stepWave * 3.4 * activeAmp).toFixed(2);
-      const bobR = (-Math.abs(Math.cos(walkPhase * Math.PI * 5)) * 11 * activeAmp).toFixed(2);
-      const rotR = (-stepWave * 3.4 * activeAmp).toFixed(2);
+      const bobL = (-Math.abs(stepWave) * 10 * activeAmp).toFixed(2);
+      const rotL = (stepWave * 3.2 * activeAmp).toFixed(2);
+      const bobR = (-Math.abs(Math.cos(walkPhase * Math.PI * 5)) * 10 * activeAmp).toFixed(2);
+      const rotR = (-stepWave * 3.2 * activeAmp).toFixed(2);
 
       stage.style.setProperty('--walk-progress', progress.toFixed(4));
       stage.style.setProperty('--walk-step-bob-l', bobL + 'px');
@@ -731,3 +709,4 @@ function initCarpetWalk() {
     initVis02();
   });
 })();
+  
