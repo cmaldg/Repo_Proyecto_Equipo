@@ -790,6 +790,69 @@ button {
   object-fit: contain;
 }
 
+/* Escenario en dos capas: cuerpo + cabeza quietos al frente y el brazo alzando el Oscar desde el hombro */
+.portrait-lift-stage {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1 / 1;
+  display: block;
+}
+
+.portrait-lift-stage .character-png {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.character-png--body {
+  position: relative;
+  z-index: 2;
+}
+
+.character-png--arm {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+  animation: oscar-raise 3.2s ease-in-out infinite;
+}
+
+/* Michael B. Jordan: el brazo con la estatuilla pivota detrás del hombro izquierdo */
+.portrait-lift-stage--jordan .character-png--body {
+  clip-path: polygon(34.5% 0%, 100% 0%, 100% 100%, 38% 100%, 38% 59%, 36% 58.5%, 36% 53%, 34.5% 47%);
+}
+
+.portrait-lift-stage--jordan .character-png--arm {
+  clip-path: polygon(0% 0%, 34.5% 0%, 34.5% 52.5%, 37.5% 53.5%, 37.5% 59.5%, 34.5% 60.5%, 34.5% 72%, 0% 72%);
+  transform-origin: 36.5% 56.5%;
+}
+
+/* Jessie Buckley: el brazo con la estatuilla pivota detrás del chal rojo del hombro */
+.portrait-lift-stage--buckley .character-png--body {
+  clip-path: polygon(34.2% 0%, 100% 0%, 100% 100%, 35.5% 100%, 35.5% 59.5%, 39% 57%, 40.8% 55%, 41% 53.5%, 35.5% 52.2%, 35.5% 47%, 34.2% 44%);
+}
+
+.portrait-lift-stage--buckley .character-png--arm {
+  clip-path: polygon(0% 0%, 34.2% 0%, 34.2% 44%, 35% 47%, 36.2% 51%, 40.5% 51%, 40.5% 54.5%, 38.5% 57%, 35% 60%, 0% 60%);
+  transform-origin: 38.5% 52%;
+  animation-delay: -1.6s;
+}
+
+@keyframes oscar-raise {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  42%,
+  58% {
+    transform: rotate(7.5deg);
+  }
+}
+
 .nominee-list-card {
   background-color: rgba(24, 24, 24, 0.9);
   border: 1px solid rgba(198, 157, 34, 0.45);
@@ -834,10 +897,21 @@ button {
   border-radius: 6px;
   background-color: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(248, 239, 216, 0.1);
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.nominee-item:hover {
+  border-color: rgba(198, 157, 34, 0.65);
+  background-color: rgba(198, 157, 34, 0.08);
 }
 
 .nominee-item.is-winner {
   background-color: rgba(198, 157, 34, 0.14);
+  border-color: var(--gold);
+}
+
+.nominee-item.is-winner:hover {
+  background-color: rgba(198, 157, 34, 0.22);
   border-color: var(--gold);
 }
 
@@ -852,6 +926,11 @@ button {
   font-weight: 700;
   font-size: 17px;
   color: var(--cream);
+  transition: color 200ms ease;
+}
+
+.nominee-item:hover .nominee-name {
+  color: var(--gold);
 }
 
 .nominee-film {
@@ -871,6 +950,17 @@ button {
   color: var(--gold);
   text-align: right;
   white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character-png--arm {
+    animation: none !important;
+  }
+
+  .nominee-item,
+  .nominee-name {
+    transition: none !important;
+  }
 }
 
 /* ==========================================================================
