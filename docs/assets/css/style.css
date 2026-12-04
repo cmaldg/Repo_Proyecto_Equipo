@@ -2930,23 +2930,18 @@ button {
    ========================================================================== */
 @media (max-width: 760px) {
   .carpet-section {
-    padding: 36px 10px 0;
+    padding: 36px 8px 0;
   }
 
   .carpet-inner-container {
-    padding: 0 6px;
+    padding: 0 4px;
   }
 
   .carpet-viz-card {
-    padding: 18px 12px 16px;
+    padding: 16px 10px 14px;
   }
 
   .carpet-viz-slot {
     min-height: 0;
-    overflow-x: auto;
   }
 }
-#vis.vega-embed svg,
-  #vis.vega-embed canvas {
-    max-width: none;
-  }
