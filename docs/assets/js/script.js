@@ -697,6 +697,72 @@ function initCarpetWalk() {
     updateWalkProgress();
   }
 
+/* ------------------------------------------------------------------------
+     12. CONCLUSIÓN FINAL: SOBRE INTERACTIVO DE LOS OSCAR
+     ------------------------------------------------------------------------ */
+  function initVerdictEnvelope() {
+    const finale = document.getElementById('conclusion-envelope');
+    const trigger = document.getElementById('oscar-envelope-trigger');
+    const card = document.getElementById('conclusion-verdict-card');
+    const closeBtn = document.getElementById('envelope-close-btn');
+    if (!finale || !trigger || !card) return;
+
+    const prefersReducedMotion =
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      finale.classList.add('is-open');
+      card.setAttribute('aria-hidden', 'false');
+      return;
+    }
+
+    let isAnimating = false;
+    let openTimer = null;
+
+    function openEnvelope() {
+      if (isAnimating || finale.classList.contains('is-open')) return;
+      isAnimating = true;
+      finale.classList.add('is-opening');
+
+      openTimer = window.setTimeout(function () {
+        finale.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        trigger.setAttribute('tabindex', '-1');
+        card.setAttribute('aria-hidden', 'false');
+        isAnimating = false;
+        openTimer = null;
+      }, 460);
+    }
+
+    function closeEnvelope() {
+      if (openTimer !== null) {
+        window.clearTimeout(openTimer);
+        openTimer = null;
+      }
+      isAnimating = false;
+      finale.classList.remove('is-open', 'is-opening');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.setAttribute('tabindex', '0');
+      card.setAttribute('aria-hidden', 'true');
+      window.requestAnimationFrame(function () {
+        trigger.focus();
+      });
+    }
+
+    trigger.addEventListener('click', openEnvelope);
+    trigger.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeEnvelope);
+    }
+  }
+
   /* ------------------------------------------------------------------------
      ARRANQUE
      ------------------------------------------------------------------------ */
@@ -707,6 +773,7 @@ function initCarpetWalk() {
     initCarousel();
     initVis03();
     initVis02();
+    initVerdictEnvelope();
   });
 })();
   
