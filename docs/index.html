@@ -21,11 +21,11 @@
   href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,400&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Yeseva+One&display=swap"
   rel="stylesheet"
 />
-<link rel="stylesheet" href="assets/css/style.css?v=20261203-5" />
+<link rel="stylesheet" href="assets/css/style.css?v=20261203-10" />
 <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.20.1"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
-<script src="assets/js/script.js?v=20261203-5" defer></script>
+<script src="assets/js/script.js?v=20261203-10" defer></script>
 </head>
 <body>
 <!-- Barra superior en Carbon Black (#181818) con logotipo intacto en la esquina superior izquierda -->
@@ -48,7 +48,7 @@
 </header>
 
 <main>
-  <!-- CORTINAS AL INICIO + ESCENARIO DE ALFOMBRA ROJA CONTROLADO POR SCROLL -->
+  <!-- CORTINAS AL INICIO: únicamente título y subtítulo -->
   <section class="curtain-scroll-track" id="telon" aria-label="Apertura teatral con cortinas interactivas">
     <div class="curtain-stage" id="curtain-stage">
       <div class="stage-backdrop">
@@ -56,35 +56,6 @@
         <div class="stage-content">
           <h1 class="hero-title">OSCAR SIN FRONTERAS:</h1>
           <h2 class="hero-subtitle">¿la internacionalización en los términos de Hollywood?</h2>
-
-          <div class="carpet-walk-stage" id="carpet-walk-stage">
-            <figure class="walk-character walk-character--jordan">
-              <img
-                src="assets/img/inicio/michael_b_jordan_sin_oscar.png"
-                alt="Michael B. Jordan caminando por la alfombra roja"
-                class="walk-character-img"
-              />
-              <span class="walk-shadow" aria-hidden="true"></span>
-            </figure>
-
-            <div class="carpet-walk-intro">
-              <p class="hero-bajada" id="bajada-texto">
-                Ella, irlandesa; él, estadounidense. Ambos triunfaron en el escenario más importante de Hollywood este 2026, pero sus trayectorias cuentan historias distintas. Mientras Michael B. Jordan desarrolló su carrera dentro de la industria estadounidense, Jessie Buckley recorrió parte del circuito cinematográfico europeo antes de alcanzar el reconocimiento de la Academia.
-              </p>
-              <p class="carpet-walk-question">
-                Durante décadas, Hollywood ha sido el gran centro de la industria cinematográfica y los Oscar, su principal vitrina de reconocimiento. Sin embargo, las trayectorias de los últimos ganadores nos llevan a preguntarnos:
-              </p>
-            </div>
-
-            <figure class="walk-character walk-character--buckley">
-              <img
-                src="assets/img/inicio/jessie_buckley_sin_oscar.png"
-                alt="Jessie Buckley caminando por la alfombra roja"
-                class="walk-character-img"
-              />
-              <span class="walk-shadow" aria-hidden="true"></span>
-            </figure>
-          </div>
         </div>
       </div>
 
@@ -105,6 +76,41 @@
   <section class="carpet-section" id="nominados-2026">
     <div class="carpet-runner" aria-hidden="true"></div>
     <div class="section-container carpet-inner-container">
+      <!-- Escenario en la alfombra: aparece al bajar más y camina del centro hacia los costados -->
+      <div class="carpet-walk-scroll-track" id="carpet-walk-track">
+        <div class="carpet-walk-stage" id="carpet-walk-stage">
+          <figure class="walk-character walk-character--jordan">
+            <img
+              src="assets/img/inicio/michael_b_jordan_sin_oscar.png"
+              alt="Michael B. Jordan"
+              width="270"
+              height="270"
+              class="walk-character-img"
+            />
+            <span class="walk-shadow" aria-hidden="true"></span>
+          </figure>
+
+          <div class="carpet-walk-intro">
+            <p class="hero-bajada" id="bajada-texto">
+               <strong>Ella, irlandesa. Él, estadounidense. Ambos triunfaron en el escenario más importante de Hollywood este 2026, pero sus trayectorias cuentan historias distintas. Mientras Michael B. Jordan desarrolló su carrera dentro de la industria estadounidense, Jessie Buckley recorrió parte del circuito cinematográfico europeo antes de alcanzar el reconocimiento de la Academia.
+            </p>
+            <p class="carpet-walk-question">
+              Durante décadas, Hollywood ha sido el gran centro de la industria cinematográfica y los Oscar, su principal vitrina de reconocimiento. Sin embargo, las trayectorias de los últimos ganadores nos llevan a preguntarnos:</strong>
+            </p>
+          </div>
+
+          <figure class="walk-character walk-character--buckley">
+            <img
+              src="assets/img/inicio/jessie_buckley_sin_oscar.png"
+              alt="Jessie Buckley"
+              width="270"
+              height="270"
+              class="walk-character-img"
+            />
+            <span class="walk-shadow" aria-hidden="true"></span>
+          </figure>
+        </div>
+      </div>
       <div class="editorial-frame-box frame-sobre-grafico">
         <h2 class="frame-box-title">¿Se están internacionalizando los Oscar o simplemente están importando más talento extranjero?</h2>
         <p class="frame-box-sub">
