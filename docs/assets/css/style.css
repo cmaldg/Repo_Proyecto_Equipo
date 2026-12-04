@@ -20,7 +20,6 @@
   --cream: #f8efd8;
   --cream-muted: rgba(248, 239, 216, 0.78);
   --font-display: 'Yeseva One', Georgia, serif;
-  --font-body: --font-display: 'Yeseva One', Georgia, serif;
   --font-body: 'Source Serif 4', Georgia, serif;
   --font-sans: 'Ubuntu', system-ui, -apple-system, sans-serif;
   --radius-btn: 999px;
@@ -2947,3 +2946,7 @@ button {
     overflow-x: auto;
   }
 }
+#vis.vega-embed svg,
+  #vis.vega-embed canvas {
+    max-width: none;
+  }
