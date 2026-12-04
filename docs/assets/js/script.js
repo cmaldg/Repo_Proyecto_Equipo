@@ -684,8 +684,64 @@
   /* ------------------------------------------------------------------------
      ARRANQUE
      ------------------------------------------------------------------------ */
+function initCarpetWalk() {
+    const track = document.getElementById('carpet-walk-track');
+    const stage = document.getElementById('carpet-walk-stage');
+    if (!track || !stage) return;
+
+    const prefersReducedMotion =
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      stage.style.setProperty('--walk-progress', '1');
+      return;
+    }
+
+    let rafId = null;
+
+    function updateWalkProgress() {
+      rafId = null;
+      const rect = track.getBoundingClientRect();
+      const stickyTop = parseFloat(window.getComputedStyle(stage).top) || 0;
+      const scrollable = Math.max(1, track.offsetHeight - stage.offsetHeight);
+      const traveled = Math.max(0, stickyTop - rect.top);
+      const progress = Math.min(1, traveled / scrollable);
+
+      const walkPhase = Math.min(1, progress / 0.8);
+      const stepWave = Math.sin(walkPhase * Math.PI * 5);
+      const envelope = walkPhase > 0 && walkPhase < 1 ? Math.sin(walkPhase * Math.PI) : 0;
+      const activeAmp = walkPhase > 0 && walkPhase < 1 ? 0.45 + 0.55 * envelope : 0;
+
+      const bobL = (-Math.abs(stepWave) * 11 * activeAmp).toFixed(2);
+      const rotL = (stepWave * 3.4 * activeAmp).toFixed(2);
+      const bobR = (-Math.abs(Math.cos(walkPhase * Math.PI * 5)) * 11 * activeAmp).toFixed(2);
+      const rotR = (-stepWave * 3.4 * activeAmp).toFixed(2);
+
+      stage.style.setProperty('--walk-progress', progress.toFixed(4));
+      stage.style.setProperty('--walk-step-bob-l', bobL + 'px');
+      stage.style.setProperty('--walk-step-rot-l', rotL + 'deg');
+      stage.style.setProperty('--walk-step-bob-r', bobR + 'px');
+      stage.style.setProperty('--walk-step-rot-r', rotR + 'deg');
+    }
+
+    function onScroll() {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateWalkProgress);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateWalkProgress();
+  }
+
+  /* ------------------------------------------------------------------------
+     ARRANQUE
+     ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', function () {
     initCurtains();
+    initCarpetWalk();
     renderNominees2026();
     initAwardsTabs();
     initCarousel();
