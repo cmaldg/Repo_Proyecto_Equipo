@@ -4,7 +4,6 @@
 
 - La webstory tendrá elementos inteactivos, principalmente en el despliegue de información, además de un telón que se abre al iniciar la página y presentar el titulo. A medida el usuario va haciendo scrolling pasará por una alfombra roja que tendrá desplegados los distintos bloques tematicos de la historia. 
 
-
 - Se utilizó Google AI Studio para generar una baseesqueleto de lo que sería la página web y así nosotras poder pulirlo y adaptarlo a nuestra visión. 
 Nuestro primer baseesqueleto fue el generado en la clase, donde se dividió en 3 bloques e inventó información y elementos interactivos. Lo que sí logro en la priemra visualización es el telon inicial que se abre mediante el scroll. Sin eb¿mbargo el diseño inicial era un fondo completamente rojo, generando poco contraste con las letars. Por eso decidimos que al abrirse el telon se despliege una alfombra rojo con margenes negros, aportando así a la narrativa y lectura del reportaje.
 
