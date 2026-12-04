@@ -702,7 +702,7 @@ function initCarpetWalk() {
     initCurtains();
     initCarpetWalk();
     renderNominees2026();
-    initAwardsTabs();
+   
     initCarousel();
     initVis03();
     initVis02();
