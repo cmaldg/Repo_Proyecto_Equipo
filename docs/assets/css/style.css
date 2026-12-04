@@ -289,7 +289,7 @@ button {
 .carpet-walk-scroll-track {
   position: relative;
   height: 175vh;
-  margin-bottom: 12px;
+  margin-bottom: 36px;
 }
 
 .carpet-walk-stage {
@@ -298,20 +298,21 @@ button {
   --walk-step-rot-l: 0deg;
   --walk-step-bob-r: 0px;
   --walk-step-rot-r: 0deg;
-  --walk-center-shift: clamp(110px, 19vw, 250px);
+  --walk-center-shift: clamp(110px, 19vw, 240px);
   position: sticky;
   top: 96px;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: clamp(130px, 17vw, 195px) minmax(0, 1fr) clamp(130px, 17vw, 195px);
   align-items: center;
-  gap: clamp(14px, 2.5vw, 34px);
-  padding: 16px 0 28px;
+  gap: clamp(14px, 2.2vw, 28px);
+  padding: 16px 0 32px;
 }
 
 .walk-character {
   position: relative;
   z-index: 3;
   margin: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -341,8 +342,9 @@ button {
 }
 
 .walk-character-img {
-  height: clamp(170px, 23vw, 245px);
-  width: auto;
+  width: 100%;
+  max-width: 195px;
+  height: clamp(165px, 22vw, 230px);
   object-fit: contain;
   filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.5));
 }
