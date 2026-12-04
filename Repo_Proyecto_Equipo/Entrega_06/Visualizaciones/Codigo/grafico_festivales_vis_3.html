@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@5.20.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {
+        "padding": 20,
+        "config": {
+          "view": {"continuousWidth": 300, "continuousHeight": 300, "strokeWidth": 0},
+          "background": "#181818",
+          "legend": {
+            "labelColor": "#F8EFD8",
+            "labelFont": "monospace",
+            "labelFontSize": 11,
+            "titleColor": "#C69D22",
+            "titleFont": "Georgia",
+            "titleFontSize": 12,
+            "orient": "bottom",
+            "offset": 15
+          }
+        },
+        "layer": [
+          {
+            "mark": {"type": "circle", "opacity": 1, "size": 350},
+            "encoding": {
+              "color": {
+                "field": "Grupo",
+                "type": "nominal",
+                "scale": {
+                  "domain": ["Festivales no anglosajones", "Festivales anglosajones"],
+                  "range": ["#F8EFD8", "#C69D22"]
+                },
+                "title": "Circuitos"
+              },
+              "tooltip": [
+                {"field": "Festival", "type": "nominal"},
+                {"field": "Etiqueta", "type": "nominal", "title": "Porcentaje"},
+                {"field": "Cantidad", "type": "nominal"}
+              ],
+              "x": {
+                "axis": {
+                  "domain": false,
+                  "format": "d",
+                  "grid": true,
+                  "gridColor": "#3A3A3A",
+                  "gridDash": [2, 2],
+                  "labelColor": "#CCCCCC",
+                  "labelExpr": "datum.value + '%'",
+                  "labelFont": "monospace",
+                  "ticks": false,
+                  "values": [0, 25, 50, 75, 100]
+                },
+                "field": "Porcentaje",
+                "scale": {"domain": [-10, 110]},
+                "title": null,
+                "type": "quantitative"
+              },
+              "y": {
+                "axis": {
+                  "domain": false,
+                  "labelColor": "#F8EFD8",
+                  "labelFont": "Georgia",
+                  "labelFontSize": 14,
+                  "labelPadding": 5,
+                  "offset": -35,
+                  "ticks": false
+                },
+                "field": "Festival",
+                "sort": ["Cannes", "Venecia", "Berlín", "BAFTA", "Globos de Oro"],
+                "title": null,
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "mark": {"type": "text", "align": "left", "color": "#F8EFD8", "dx": 16, "font": "monospace", "fontSize": 11},
+            "encoding": {
+              "text": {"field": "Etiqueta", "type": "nominal"},
+              "x": {"field": "Porcentaje", "type": "quantitative"},
+              "y": {
+                "field": "Festival",
+                "sort": ["Cannes", "Venecia", "Berlín", "BAFTA", "Globos de Oro"],
+                "type": "nominal"
+              }
+            },
+            "transform": [{"filter": "(datum.Porcentaje <= 50)"}]
+          },
+          {
+            "mark": {"type": "text", "align": "right", "color": "#F8EFD8", "dx": -16, "font": "monospace", "fontSize": 11},
+            "encoding": {
+              "text": {"field": "Etiqueta", "type": "nominal"},
+              "x": {"field": "Porcentaje", "type": "quantitative"},
+              "y": {
+                "field": "Festival",
+                "sort": ["Cannes", "Venecia", "Berlín", "BAFTA", "Globos de Oro"],
+                "type": "nominal"
+              }
+            },
+            "transform": [{"filter": "(datum.Porcentaje > 50)"}]
+          }
+        ],
+        "data": {"name": "data-a8fa600e66d80d76b680494d963cca3b"},
+        "height": 320,
+        "title": {
+          "text": "¿Qué premio internacional impulsa más nominados al Oscar?",
+          "anchor": "start",
+          "color": "#C69D22",
+          "font": "Georgia",
+          "fontSize": 18,
+          "offset": 20,
+          "subtitle": "De los nominados a festivales internacionales, ¿cuántos llegan a competir por la estatuilla de la Academia?",
+          "subtitleColor": "#F8EFD8",
+          "subtitleFont": "monospace",
+          "subtitleFontSize": 11
+        },
+        "width": 650,
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json",
+        "datasets": {
+          "data-a8fa600e66d80d76b680494d963cca3b": [
+            {"Festival": "Cannes", "Grupo": "Festivales no anglosajones", "Porcentaje": 22, "Etiqueta": "22%", "Cantidad": "37 de 169"},
+            {"Festival": "Venecia", "Grupo": "Festivales no anglosajones", "Porcentaje": 21, "Etiqueta": "21%", "Cantidad": "27 de 126"},
+            {"Festival": "Berlín", "Grupo": "Festivales no anglosajones", "Porcentaje": 17, "Etiqueta": "17%", "Cantidad": "23 de 132"},
+            {"Festival": "BAFTA", "Grupo": "Festivales anglosajones", "Porcentaje": 74, "Etiqueta": "74%", "Cantidad": "132 de 178"},
+            {"Festival": "Globo de Oro", "Grupo": "Festivales anglosajones", "Porcentaje": 79, "Etiqueta": "79%", "Cantidad": "255 de 322"}
+          ]
+        }
+      };
+      vegaEmbed("#vis", spec, {"mode": "vega-lite"}).catch(console.error);
+    })(vegaEmbed);
+  </script>
+</body>
+</html>
