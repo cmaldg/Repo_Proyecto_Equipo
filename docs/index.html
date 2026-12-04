@@ -361,42 +361,60 @@
 
       <!-- Par 1 y Par 2: Listados 2026 con ilustraciones PNG intactas -->
       <div class="nominees-showcase-grid" id="nominados-lista-2026">
-        <article class="nominee-spotlight-row">
-          <div class="nominee-portrait-wrap">
-            <img
-              src="assets/img/michael-b-jordan.png"
-              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./public/assets/img/michael-b-jordan.png';}"
-              alt="Caricatura de Michael B. Jordan sosteniendo el premio Oscar"
-              class="character-png"
-            />
-          </div>
-          <div class="nominee-list-card">
-            <div class="nominee-card-head">
-              <h3 class="gold-subtitle">Mejor Actor · Nominados 2026</h3>
-              <p class="nominee-meta">5 nominados · Nacionalidades y películas</p>
-            </div>
-            <ul class="nominees-list" id="list-best-actor"></ul>
-          </div>
-        </article>
-
-        <article class="nominee-spotlight-row nominee-spotlight-row--reverse">
-          <div class="nominee-list-card">
-            <div class="nominee-card-head">
-              <h3 class="gold-subtitle">Mejor Actriz · Nominadas 2026</h3>
-              <p class="nominee-meta">5 nominadas · Nacionalidades y películas</p>
-            </div>
-            <ul class="nominees-list" id="list-best-actress"></ul>
-          </div>
-          <div class="nominee-portrait-wrap">
-            <img
-              src="assets/img/jessie-buckley.png"
-              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./public/assets/img/jessie-buckley.png';}"
-              alt="Caricatura de Jessie Buckley sosteniendo el premio Oscar"
-              class="character-png"
-            />
-          </div>
-        </article>
+  <article class="nominee-spotlight-row">
+    <div class="nominee-portrait-wrap">
+      <div class="portrait-lift-stage portrait-lift-stage--jordan">
+        <img
+          src="assets/img/michael-b-jordan.png"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./public/assets/img/michael-b-jordan.png';}"
+          alt="Caricatura de Michael B. Jordan alzando el premio Oscar"
+          class="character-png character-png--body"
+        />
+        <img
+          src="assets/img/michael-b-jordan.png"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./public/assets/img/michael-b-jordan.png';}"
+          alt=""
+          aria-hidden="true"
+          class="character-png character-png--arm"
+        />
       </div>
+    </div>
+    <div class="nominee-list-card">
+      <div class="nominee-card-head">
+        <h3 class="gold-subtitle">Mejor Actor · Nominados 2026</h3>
+        <p class="nominee-meta">5 nominados · Nacionalidades y películas</p>
+      </div>
+      <ul class="nominees-list" id="list-best-actor"></ul>
+    </div>
+  </article>
+
+  <article class="nominee-spotlight-row nominee-spotlight-row--reverse">
+    <div class="nominee-list-card">
+      <div class="nominee-card-head">
+        <h3 class="gold-subtitle">Mejor Actriz · Nominadas 2026</h3>
+        <p class="nominee-meta">5 nominadas · Nacionalidades y películas</p>
+      </div>
+      <ul class="nominees-list" id="list-best-actress"></ul>
+    </div>
+    <div class="nominee-portrait-wrap">
+      <div class="portrait-lift-stage portrait-lift-stage--buckley">
+        <img
+          src="assets/img/jessie-buckley.png"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./public/assets/img/jessie-buckley.png';}"
+          alt="Caricatura de Jessie Buckley alzando el premio Oscar"
+          class="character-png character-png--body"
+        />
+        <img
+          src="assets/img/jessie-buckley.png"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./public/assets/img/jessie-buckley.png';}"
+          alt=""
+          aria-hidden="true"
+          class="character-png character-png--arm"
+        />
+      </div>
+    </div>
+  </article>
+</div>
     </div>
   </section>
 
