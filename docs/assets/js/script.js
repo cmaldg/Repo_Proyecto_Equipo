@@ -181,69 +181,28 @@
   /* ------------------------------------------------------------------------
      7. RENDERIZADO DE NOMINADOS 2026
      ------------------------------------------------------------------------ */
-  function renderNominees2026() {
-    function buildList(containerId, list) {
-      const el = document.getElementById(containerId);
-      if (!el) return;
-      el.innerHTML = '';
+ function renderNominees2026() {
+    const buildList = (containerId, list, winnerLabel) => {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = list
+        .map(
+          (item) => `
+          <li class="nominee-item${item.winner ? ' is-winner' : ''}">
+            <div class="nominee-name-row">
+              <span class="nominee-name">${escapeHtml(item.name)}</span>
+              <span class="nominee-film">${escapeHtml(item.film)}</span>
+              ${item.winner ? `<span class="nominee-winner-mark">· ${escapeHtml(winnerLabel)}</span>` : ''}
+            </div>
+            <span class="nominee-nationality">${escapeHtml(item.nationality)}</span>
+          </li>`
+        )
+        .join('');
+    };
 
-      list.forEach((nom) => {
-        const li = document.createElement('li');
-        li.className = 'nominee-item' + (nom.winner ? ' is-winner' : '');
-        li.innerHTML =
-          '<div class="nominee-name-row">' +
-          '<span class="nominee-name">' +
-          escapeHtml(nom.name) +
-          '</span>' +
-          '<span class="nominee-film">' +
-          escapeHtml(nom.film) +
-          '</span>' +
-          (nom.winner ? '<span class="nominee-winner-mark">· Ganador/a</span>' : '') +
-          '</div>' +
-          '<span class="nominee-nationality">' +
-          escapeHtml(nom.nationality) +
-          '</span>';
-        el.appendChild(li);
-      });
-    }
-
-    buildList('list-best-actor', NOMINEES_2026.actor);
-    buildList('list-best-actress', NOMINEES_2026.actress);
+    buildList('list-best-actor', NOMINEES_2026.actor, 'Ganador');
+    buildList('list-best-actress', NOMINEES_2026.actress, 'Ganadora');
   }
-
-  /* ------------------------------------------------------------------------
-     8. TABS DE GALARDONES DE JESSIE BUCKLEY
-     ------------------------------------------------------------------------ */
-  function initAwardsTabs() {
-    const sweepBox = document.getElementById('sweep-detail');
-    const awardBtns = document.querySelectorAll('[data-award]');
-    if (!sweepBox || !awardBtns.length) return;
-
-    function showAward(key) {
-      const data = SWEEP_AWARDS[key];
-      if (!data) return;
-      sweepBox.innerHTML =
-        '<p><strong>' +
-        escapeHtml(data.title) +
-        '</strong></p><p>' +
-        escapeHtml(data.text) +
-        '</p>';
-      awardBtns.forEach((b) => {
-        const active = b.getAttribute('data-award') === key;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-    }
-
-    awardBtns.forEach((btn) => {
-      btn.addEventListener('click', function () {
-        showAward(btn.getAttribute('data-award'));
-      });
-    });
-
-    showAward('globo');
-  }
-
   /* ------------------------------------------------------------------------
      9. CARRUSEL DE HISTORIAS (LOS CAMINOS A LOS OSCAR — CON PERSONAJE CENTRAL)
      ------------------------------------------------------------------------ */
