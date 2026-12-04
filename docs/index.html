@@ -1402,13 +1402,76 @@
 
     
 
-      <!-- CONCLUSIÓN FINAL -->
-      <div class="conclusion-box">
-        <h3 class="gold-subtitle">¿Los Oscar se internacionalizaron o simplemente aprendieron a importar talento?</h3>
-        <p class="editorial-paragraph">
-          Ocurrieron ambas cosas, pero los datos apuntan a una conclusión más clara: los Oscar se internacionalizaron, en buena medida, porque Hollywood también lo hizo. La industria estadounidense comenzó a incorporar intérpretes de distintas nacionalidades, historias de otros países y producciones internacionales. Esa transformación se reflejó en los premios y amplió la diversidad de quienes llegan a su escenario.
-          Sin embargo, esto no significa que el cine mundial tenga las mismas oportunidades de reconocimiento. La internacionalización de los Oscar sigue estando estrechamente ligada a Hollywood, a sus producciones y a sus circuitos de premios. Casi cien años después de su primera ceremonia, los Oscar miran cada vez más hacia el mundo, pero todavía lo hacen, principalmente, desde Hollywood.
-        </p>
+      <!-- CONCLUSIÓN FINAL (Sobre interactivo de los Oscar) -->
+      <div class="verdict-finale" id="conclusion-envelope">
+        <div class="verdict-spotlight" aria-hidden="true"></div>
+
+        <div
+          class="oscar-envelope"
+          id="oscar-envelope-trigger"
+          role="button"
+          tabindex="0"
+          aria-expanded="false"
+          aria-controls="conclusion-verdict-card"
+          aria-label="Abrir veredicto de los Oscar"
+        >
+          <div class="envelope-back" aria-hidden="true"></div>
+          <div class="envelope-letter-peek" aria-hidden="true">
+            <span class="envelope-letter-rule"></span>
+          </div>
+          <div class="envelope-pocket" aria-hidden="true"></div>
+          <div class="envelope-flap" aria-hidden="true"></div>
+
+          <div class="envelope-front-meta">
+            <span class="envelope-seal-group">
+              <span class="envelope-ribbon envelope-ribbon--left" aria-hidden="true"></span>
+              <span class="envelope-ribbon envelope-ribbon--right" aria-hidden="true"></span>
+              <span class="envelope-seal">
+                <span class="envelope-seal-ring" aria-hidden="true"></span>
+                <span class="envelope-seal-label">Abrir veredicto</span>
+              </span>
+            </span>
+          </div>
+        </div>
+
+        <div
+          class="conclusion-box"
+          id="conclusion-verdict-card"
+          aria-hidden="true"
+        >
+          <div class="conclusion-card-inner">
+            <div class="conclusion-oscar-crest" aria-hidden="true">
+              <img
+                src="assets/img/oscar-estatuilla.png"
+                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./public/assets/img/oscar-estatuilla.png';}"
+                alt=""
+                class="conclusion-oscar-img"
+              />
+            </div>
+
+            <h3 class="gold-subtitle">
+              ¿Los Oscar se internacionalizaron o simplemente aprendieron a
+              <span class="verdict-highlight">importar talento</span>?
+            </h3>
+            <p class="editorial-paragraph">
+              Ocurrieron ambas cosas, pero los datos apuntan a una conclusión más clara: los Oscar se internacionalizaron, en buena medida, porque Hollywood también lo hizo. La industria estadounidense comenzó a incorporar intérpretes de distintas nacionalidades, historias de otros países y producciones internacionales. Esa transformación se reflejó en los premios y amplió la diversidad de quienes llegan a su escenario.
+            </p>
+            <p class="editorial-paragraph">
+              Sin embargo, esto no significa que el cine mundial tenga las mismas oportunidades de reconocimiento. La internacionalización de los Oscar sigue estando estrechamente ligada a Hollywood, a sus producciones y a sus circuitos de premios. Casi cien años después de su primera ceremonia, los Oscar miran cada vez más hacia el mundo, pero todavía lo hacen, principalmente,
+              <span class="verdict-highlight">desde Hollywood</span>.
+            </p>
+            <div class="conclusion-actions">
+              <button
+                type="button"
+                class="envelope-close-btn"
+                id="envelope-close-btn"
+                aria-label="Volver a cerrar el sobre de conclusión"
+              >
+                Volver a cerrar el sobre
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
